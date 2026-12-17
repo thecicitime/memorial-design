@@ -35,46 +35,53 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Arrows-only scrollbar with olive (#556B2F) arrow color */
+    /* Line scrollbar with always-visible dropdown-style chevron arrows */
     * {
-      scrollbar-width: thin;
-      scrollbar-color: transparent transparent;
+      scrollbar-width: auto;
+      scrollbar-color: #C9C3B6 #FFFFFF;
     }
     *::-webkit-scrollbar {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       background: #FFFFFF;
     }
     *::-webkit-scrollbar-track {
       background: #FFFFFF;
+      border-left: 1px solid #ECE8DF;
     }
     *::-webkit-scrollbar-thumb {
-      background: transparent;
+      background: #FFFFFF;
+      border-left: 1px solid #C9C3B6;
+      border-right: 1px solid #C9C3B6;
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      border-left-color: #556B2F;
+      border-right-color: #556B2F;
     }
     *::-webkit-scrollbar-corner {
       background: #FFFFFF;
     }
     *::-webkit-scrollbar-button {
       display: block !important;
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       background-color: #FFFFFF;
-      border: 1px solid #E5E1D8;
+      border: 1px solid #DCD7CD;
       background-repeat: no-repeat;
       background-position: center;
-      background-size: 8px 8px;
+      background-size: 10px 10px;
     }
     *::-webkit-scrollbar-button:vertical:decrement {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M4 1.5L7.2 6H0.8Z' fill='%23556B2F'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M2.2 6.3L5 3.5L7.8 6.3' stroke='%23556B2F' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     }
     *::-webkit-scrollbar-button:vertical:increment {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M0.8 2H7.2L4 6.5Z' fill='%23556B2F'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M2.2 3.7L5 6.5L7.8 3.7' stroke='%23556B2F' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     }
     *::-webkit-scrollbar-button:horizontal:decrement {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M6 0.8L1.5 4L6 7.2Z' fill='%23556B2F'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M6.3 2.2L3.5 5L6.3 7.8' stroke='%23556B2F' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     }
     *::-webkit-scrollbar-button:horizontal:increment {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M2 0.8L6.5 4L2 7.2Z' fill='%23556B2F'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M3.7 2.2L6.5 5L3.7 7.8' stroke='%23556B2F' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     }
 
     header {
@@ -248,7 +255,7 @@
       background: var(--panel);
       border-left: 1px solid var(--border);
       padding: 20px;
-      overflow-y: auto;
+      overflow-y: scroll;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -387,7 +394,7 @@
 
     .stone-item-list {
       max-height: 195px;
-      overflow-y: auto;
+      overflow-y: scroll;
       display: flex;
       flex-direction: column;
       gap: 7px;
@@ -674,7 +681,7 @@
         order: 2;
         flex: 1;
         min-height: 0;
-        overflow-y: auto;
+        overflow-y: scroll;
         -webkit-overflow-scrolling: touch;
         border-left: none;
         border-top: 1px solid var(--border);
