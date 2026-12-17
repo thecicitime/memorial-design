@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memorial Design Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Italianno&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FBF9F5;
+      --canvas-bg: #F5F5F7;
+      --panel: #FFFFFF;
+      --text: #111111;
+      --muted: #66635E;
+      --accent: #8B9B8E;
+      --accent-hover: #768679;
+      --terracotta: #C28876;
+      --olive: #556B2F;
+      --olive-hover: #465926;
+      --border: #D8D3C8;
+      --input-bg: #FFFFFF;
+      --radius: 0px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0px; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Arrows-only scrollbar with olive (#556B2F) arrow color */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+    }
+    *::-webkit-scrollbar {
+      width: 15px;
+      height: 15px;
+      background: #FFFFFF;
+    }
+    *::-webkit-scrollbar-track {
+      background: #FFFFFF;
+    }
+    *::-webkit-scrollbar-thumb {
+      background: transparent;
+    }
+    *::-webkit-scrollbar-corner {
+      background: #FFFFFF;
+    }
+    *::-webkit-scrollbar-button {
+      display: block !important;
+      width: 15px;
+      height: 15px;
+      background-color: #FFFFFF;
+      border: 1px solid #E5E1D8;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 8px 8px;
+    }
+    *::-webkit-scrollbar-button:vertical:decrement {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M4 1.5L7.2 6H0.8Z' fill='%23556B2F'/%3E%3C/svg%3E");
+    }
+    *::-webkit-scrollbar-button:vertical:increment {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M0.8 2H7.2L4 6.5Z' fill='%23556B2F'/%3E%3C/svg%3E");
+    }
+    *::-webkit-scrollbar-button:horizontal:decrement {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M6 0.8L1.5 4L6 7.2Z' fill='%23556B2F'/%3E%3C/svg%3E");
+    }
+    *::-webkit-scrollbar-button:horizontal:increment {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M2 0.8L6.5 4L2 7.2Z' fill='%23556B2F'/%3E%3C/svg%3E");
+    }
+
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-family: 'EB Garamond', serif;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      color: var(--text);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-reset {
+      background: #FFFFFF;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 18px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-reset:hover {
+      background: var(--canvas-bg);
+      border-color: var(--muted);
+    }
+
+    .btn-download {
+      background: var(--olive);
+      color: #FFFFFF;
+      border: 1px solid var(--olive);
+      padding: 9px 18px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-download:hover {
+      background: var(--olive-hover);
+      border-color: var(--olive-hover);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 450px 1fr;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .history-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-history {
+      background: var(--olive);
+      color: #FFFFFF;
+      border: 1px solid var(--olive);
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-history:hover:not(:disabled) {
+      background: var(--olive-hover);
+    }
+    .btn-history:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-group label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .date-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1.1fr;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .mdy-selects {
+      display: grid;
+      grid-template-columns: 1.15fr 0.8fr 1fr;
+      border: 1px solid #C9C3B6;
+      background: #FFFFFF;
+    }
+
+    .mdy-selects select {
+      border: none !important;
+      border-right: 1px solid #DCD7CD !important;
+      background: #FFFFFF !important;
+      padding: 8px 4px !important;
+      font-size: 12px !important;
+      box-shadow: none !important;
+      min-width: 0;
+    }
+
+    .mdy-selects select:last-child {
+      border-right: none !important;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #C9C3B6;
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: #111111;
+      box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.1);
+    }
+
+    input:disabled, textarea:disabled, select:disabled {
+      opacity: 0.55;
+      background: #F4F3F0;
+      cursor: not-allowed;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 66px;
+      line-height: 1.45;
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 2px 0;
+    }
+
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid #C9C3B6;
+      box-shadow: 0 2px 6px rgba(17, 17, 17, 0.12);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .swatch:hover {
+      transform: scale(1.05);
+    }
+    .swatch.active {
+      border-color: var(--terracotta);
+      transform: scale(1.08);
+      box-shadow: 0 0 0 2px #FFFFFF inset, 0 4px 10px rgba(17, 17, 17, 0.16);
+    }
+
+    .stone-items-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stone-items-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .stone-item-list {
+      max-height: 195px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-right: 4px;
+      background: #FFFFFF;
+    }
+
+    .stone-item-row {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .stone-item-row.selected {
+      border-color: var(--olive);
+      background: #F6F9F2;
+      font-weight: 500;
+    }
+
+    .stone-item-text {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text);
+    }
+
+    .stone-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .item-icon-btn {
+      background: #FFFFFF;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .item-icon-btn:hover:not(:disabled) {
+      color: var(--text);
+      background: rgba(0, 0, 0, 0.05);
+    }
+    .item-icon-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .item-icon-btn.locked {
+      color: var(--olive);
+    }
+
+    .btn-add-text {
+      width: 100%;
+      background: #6D7E52;
+      color: #FFFFFF;
+      border: 1px solid #6D7E52;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-add-text:hover {
+      background: var(--olive-hover);
+    }
+
+    .canvas-area {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 58px 40px 40px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(139, 155, 142, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(194, 136, 118, 0.08), transparent 45%),
+        var(--canvas-bg);
+      overflow: auto;
+    }
+
+    /* Floating hover/selection toolbar directly above the memorial stone (no layout shift) */
+    .context-toolbar {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid #CFCAC0;
+      padding: 6px 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      z-index: 25;
+      white-space: nowrap;
+    }
+    .context-toolbar.visible {
+      display: inline-flex;
+    }
+
+    .toolbar-divider {
+      width: 1px;
+      height: 20px;
+      background: #DFDBD2;
+      margin: 0 2px;
+    }
+
+    .toolbar-select {
+      padding: 5px 8px;
+      font-size: 12px;
+      border: 1px solid #CFCAC0;
+      background: #FFFFFF;
+      color: #111111;
+      width: auto;
+    }
+
+    .toolbar-btn {
+      background: #FFFFFF;
+      color: #111111;
+      border: 1px solid #DCD7CD;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .toolbar-btn:hover:not(:disabled) {
+      background: #F4F2EC;
+      border-color: #9E988C;
+    }
+    .toolbar-btn.active {
+      background: #111111;
+      color: #FFFFFF;
+      border-color: #111111;
+    }
+    .toolbar-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .toolbar-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: #333333;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    canvas {
+      max-width: 100%;
+      max-height: 100%;
+      filter: drop-shadow(0 24px 48px rgba(17, 17, 17, 0.16));
+      cursor: default;
+    }
+
+    .inline-text-editor {
+      position: absolute;
+      display: none;
+      z-index: 20;
+      min-width: 200px;
+      min-height: 38px;
+      padding: 6px 10px;
+      border: 2px solid #4A90E2;
+      background: rgba(255, 255, 255, 0.98);
+      color: #111111;
+      outline: none;
+      resize: none;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (max-width: 1020px) {
+      main { grid-template-columns: 1fr; overflow-y: auto; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+      .date-grid { grid-template-columns: 1fr; }
+      .canvas-area { padding: 56px 24px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Memorial Design Studio</h1>
+    <div class="header-actions">
+      <button type="button" class="btn-reset" onclick="resetDesign()">Reset</button>
+      <button type="button" class="btn-download" onclick="downloadImage()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+          <polyline points="17 21 17 13 7 13 7 21"></polyline>
+          <polyline points="7 3 7 8 15 8"></polyline>
+        </svg>
+        <span>Download</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+      <div class="history-row">
+        <button type="button" class="btn-history" id="undoBtn" onclick="undo()" disabled>↵ Undo</button>
+        <button type="button" class="btn-history" id="redoBtn" onclick="redo()" disabled>Redo ↷</button>
+      </div>
+
+      <div class="control-group">
+        <label for="shapeSelect">Shape</label>
+        <select id="shapeSelect" onchange="onControlChange()">
+          <option value="serpentine">Serpentine Top</option>
+          <option value="flat">Flat Marker</option>
+          <option value="oval">Oval Plaque</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label>Color</label>
+        <div class="swatch-row" id="materialSwatches">
+          <div class="swatch active" style="background:#181818;" data-color="#181818" data-text="#F2EFE9" title="Black Granite"></div>
+          <div class="swatch" style="background:#4E5255;" data-color="#4E5255" data-text="#F5F5F7" title="Gray Granite"></div>
+          <div class="swatch" style="background:#3A473E;" data-color="#3A473E" data-text="#F0EBE1" title="Sage Slate"></div>
+          <div class="swatch" style="background:#6E4B3E;" data-color="#6E4B3E" data-text="#F7EDE2" title="Terracotta Bronze"></div>
+          <div class="swatch" style="background:#F2EFE9;" data-color="#F2EFE9" data-text="#111111" title="Cream Marble"></div>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="endearmentSelect">Endearment</label>
+        <select id="endearmentSelect" onchange="onEndearmentPresetChange(this.value)">
+          <option value="In Loving Memory" selected>In Loving Memory</option>
+          <option value="Loving Mother">Loving Mother</option>
+          <option value="Loving Father">Loving Father</option>
+          <option value="Forever in Our Hearts">Forever in Our Hearts</option>
+        </select>
+        <input type="text" id="endearmentInput" value="In Loving Memory" oninput="onControlChange()" />
+      </div>
+
+      <div class="grid-3">
+        <div class="control-group">
+          <label for="firstNameInput">FIRST NAME</label>
+          <input type="text" id="firstNameInput" value="First" oninput="onControlChange()" />
+        </div>
+        <div class="control-group">
+          <label for="middleNameInput">MIDDLE NAME</label>
+          <input type="text" id="middleNameInput" value="" placeholder="" oninput="onControlChange()" />
+        </div>
+        <div class="control-group">
+          <label for="lastNameInput">LAST NAME</label>
+          <input type="text" id="lastNameInput" value="Last" oninput="onControlChange()" />
+        </div>
+      </div>
+
+      <div class="date-grid">
+        <div class="control-group">
+          <label for="birthMonthSelect">BIRTH DATE</label>
+          <div class="mdy-selects">
+            <select id="birthMonthSelect" onchange="onControlChange()"></select>
+            <select id="birthDaySelect" onchange="onControlChange()"></select>
+            <select id="birthYearSelect" onchange="onControlChange()"></select>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="passingMonthSelect">DATE OF PASSING</label>
+          <div class="mdy-selects">
+            <select id="passingMonthSelect" onchange="onControlChange()"></select>
+            <select id="passingDaySelect" onchange="onControlChange()"></select>
+            <select id="passingYearSelect" onchange="onControlChange()"></select>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="dateFormatSelect">DATE FORMAT</label>
+          <select id="dateFormatSelect" onchange="onControlChange()">
+            <option value="spelled_out">September 21, 2015</option>
+            <option value="short_month">Sep. 21, 2015</option>
+            <option value="slash_mdy">9/21/1955</option>
+            <option value="year_only">1955 – 2020</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="epitaphSelect">Epitaph</label>
+        <select id="epitaphSelect" onchange="onEpitaphSuggestionChange(this.value)">
+          <option value="">Choose a suggestion</option>
+          <option value="Forever in our hearts">Forever in our hearts</option>
+          <option value="Always remembered, never forgotten">Always remembered, never forgotten</option>
+          <option value="In loving memory of a life well lived">In loving memory of a life well lived</option>
+          <option value="Rest in peace, dear one">Rest in peace, dear one</option>
+        </select>
+        <textarea id="epitaphInput" oninput="onControlChange()">Forever in our hearts</textarea>
+      </div>
+
+      <div class="control-group">
+        <label for="graphicsSelect">Graphics</label>
+        <select id="graphicsSelect" onchange="onGraphicsDropdownChange(this.value)">
+          <option value="none">None</option>
+          <option value="✦">Star</option>
+          <option value="✝">Cross</option>
+          <option value="🕊">Dove</option>
+          <option value="❀">Flower</option>
+          <option value="♥">Heart</option>
+        </select>
+      </div>
+
+      <section class="stone-items-card">
+        <div class="stone-items-title">On The Stone</div>
+        <div class="stone-item-list" id="stoneItemList"></div>
+        <button type="button" class="btn-add-text" onclick="addNewText()">+ Add New Text</button>
+      </section>
+    </aside>
+
+    <section class="canvas-area">
+      <!-- Floating hover/selection toolbar directly above the memorial stone -->
+      <div class="context-toolbar" id="contextToolbar">
+        <span id="textToolbarControls" style="display:none; align-items:center; gap:8px;">
+          <select id="toolbarFontSelect" class="toolbar-select" onchange="onToolbarFontChange(this.value)">
+            <option value="'EB Garamond', serif">EB Garamond</option>
+            <option value="'Italianno', cursive">Italianno</option>
+            <option value="'Inter', sans-serif">Inter</option>
+          </select>
+        </span>
+
+        <span id="graphicToolbarControls" style="display:none; align-items:center; gap:8px;">
+          <span class="toolbar-label">Flip Graphic</span>
+          <button type="button" class="toolbar-btn" id="flipHBtn" title="Flip Horizontal" onclick="flipSelectedGraphic('h')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <polyline points="9 8 5 12 9 16"></polyline>
+              <polyline points="15 8 19 12 15 16"></polyline>
+            </svg>
+            <span>Left / Right</span>
+          </button>
+          <button type="button" class="toolbar-btn" id="flipVBtn" title="Flip Vertical" onclick="flipSelectedGraphic('v')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14"></path>
+              <polyline points="8 9 12 5 16 9"></polyline>
+              <polyline points="8 15 12 19 16 15"></polyline>
+            </svg>
+            <span>Up / Down</span>
+          </button>
+        </span>
+
+        <div class="toolbar-divider"></div>
+
+        <button type="button" class="toolbar-btn" id="toolbarLockBtn" title="Lock / Unlock" onclick="toggleSelectedLock()">Lock</button>
+        <button type="button" class="toolbar-btn" id="toolbarDeleteBtn" title="Delete" onclick="deleteSelectedObject()">🗑</button>
+      </div>
+
+      <div class="canvas-wrapper" id="canvasWrapper">
+        <canvas id="designCanvas" width="800" height="600"></canvas>
+        <textarea id="inlineTextEditor" class="inline-text-editor" rows="1"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('designCanvas');
+    const ctx = canvas.getContext('2d');
+    const inlineEditor = document.getElementById('inlineTextEditor');
+
+    const MONTHS = [
+      { num: '01', name: 'January', short: 'Jan.' },
+      { num: '02', name: 'February', short: 'Feb.' },
+      { num: '03', name: 'March', short: 'Mar.' },
+      { num: '04', name: 'April', short: 'Apr.' },
+      { num: '05', name: 'May', short: 'May' },
+      { num: '06', name: 'June', short: 'Jun.' },
+      { num: '07', name: 'July', short: 'Jul.' },
+      { num: '08', name: 'August', short: 'Aug.' },
+      { num: '09', name: 'September', short: 'Sep.' },
+      { num: '10', name: 'October', short: 'Oct.' },
+      { num: '11', name: 'November', short: 'Nov.' },
+      { num: '12', name: 'December', short: 'Dec.' }
+    ];
+
+    const GRAPHIC_LABELS = {
+      '✦': 'Star',
+      '✝': 'Cross',
+      '🕊': 'Dove',
+      '❀': 'Flower',
+      '♥': 'Heart'
+    };
+
+    const DEFAULT_FONT = "'EB Garamond', serif";
+
+    let currentMaterial = { color: '#181818', text: '#F2EFE9' };
+    let extraCounter = 1;
+
+    let objects = [];
+    let selectedObjectId = null;
+    let hoveredObjectId = null;
+
+    let undoStack = [];
+    let redoStack = [];
+
+    let interactionMode = null;
+    let activeObj = null;
+    let dragStart = { x: 0, y: 0 };
+    let startSnapshot = { x: 0, y: 0, scale: 1, w: 0, h: 0 };
+
+    function populateDateDropdowns() {
+      const monthSelectIds = ['birthMonthSelect', 'passingMonthSelect'];
+      const daySelectIds = ['birthDaySelect', 'passingDaySelect'];
+      const yearSelectIds = ['birthYearSelect', 'passingYearSelect'];
+
+      monthSelectIds.forEach(id => {
+        const sel = document.getElementById(id);
+        sel.innerHTML = '<option value="">Month</option>';
+        MONTHS.forEach(m => {
+          const opt = document.createElement('option');
+          opt.value = m.num;
+          opt.textContent = m.name;
+          sel.appendChild(opt);
+        });
+      });
+
+      daySelectIds.forEach(id => {
+        const sel = document.getElementById(id);
+        sel.innerHTML = '<option value="">Day</option>';
+        for (let d = 1; d <= 31; d++) {
+          const val = String(d).padStart(2, '0');
+          const opt = document.createElement('option');
+          opt.value = val;
+          opt.textContent = String(d);
+          sel.appendChild(opt);
+        }
+      });
+
+      yearSelectIds.forEach(id => {
+        const sel = document.getElementById(id);
+        sel.innerHTML = '<option value="">Year</option>';
+        for (let y = 2026; y >= 1900; y--) {
+          const opt = document.createElement('option');
+          opt.value = String(y);
+          opt.textContent = String(y);
+          sel.appendChild(opt);
+        }
+      });
+
+      document.getElementById('birthMonthSelect').value = '09';
+      document.getElementById('birthDaySelect').value = '21';
+      document.getElementById('birthYearSelect').value = '1955';
+
+      document.getElementById('passingMonthSelect').value = '09';
+      document.getElementById('passingDaySelect').value = '21';
+      document.getElementById('passingYearSelect').value = '2020';
+    }
+
+    function getMonthObj(num) {
+      return MONTHS.find(m => m.num === num) || null;
+    }
+
+    function formatSingleDate(monthVal, dayVal, yearVal, fmt) {
+      const mNum = monthVal ? String(Number(monthVal)) : '';
+      const dNum = dayVal ? String(Number(dayVal)) : '';
+      const yVal = yearVal || '';
+      const mObj = getMonthObj(monthVal);
+      const mName = mObj ? mObj.name : '';
+      const mShort = mObj ? mObj.short : '';
+
+      if (fmt === 'year_only') {
+        return yVal || (mName && dNum ? `${mName} ${dNum}` : mName || dNum || '');
+      }
+
+      if (fmt === 'slash_mdy') {
+        if (mNum && dNum && yVal) return `${mNum}/${dNum}/${yVal}`;
+        if (mNum && yVal) return `${mNum}/${yVal}`;
+        if (mNum && dNum) return `${mNum}/${dNum}`;
+        return yVal || mNum || dNum || '';
+      }
+
+      if (fmt === 'short_month') {
+        if (mShort && dNum && yVal) return `${mShort} ${dNum}, ${yVal}`;
+        if (mShort && yVal) return `${mShort} ${yVal}`;
+        if (mShort && dNum) return `${mShort} ${dNum}`;
+        return mShort || yVal || dNum || '';
+      }
+
+      // spelled_out: September 21, 2015
+      if (mName && dNum && yVal) return `${mName} ${dNum}, ${yVal}`;
+      if (mName && yVal) return `${mName} ${yVal}`;
+      if (mName && dNum) return `${mName} ${dNum}`;
+      return mName || yVal || dNum || '';
+    }
+
+    function getFullName() {
+      const first = document.getElementById('firstNameInput').value.trim();
+      const middle = document.getElementById('middleNameInput').value.trim();
+      const last = document.getElementById('lastNameInput').value.trim();
+      return [first, middle, last].filter(Boolean).join(' ');
+    }
+
+    function getFormattedDate() {
+      const fmt = document.getElementById('dateFormatSelect').value;
+      const birthFormatted = formatSingleDate(
+        document.getElementById('birthMonthSelect').value,
+        document.getElementById('birthDaySelect').value,
+        document.getElementById('birthYearSelect').value,
+        fmt
+      );
+      const passingFormatted = formatSingleDate(
+        document.getElementById('passingMonthSelect').value,
+        document.getElementById('passingDaySelect').value,
+        document.getElementById('passingYearSelect').value,
+        fmt
+      );
+
+      if (birthFormatted && passingFormatted) {
+        return `${birthFormatted} – ${passingFormatted}`;
+      }
+      return birthFormatted || passingFormatted || '';
+    }
+
+    function onEndearmentPresetChange(val) {
+      const eObj = objects.find(o => o.kind === 'endearment');
+      if (eObj && eObj.locked) return;
+      document.getElementById('endearmentInput').value = val;
+      if (eObj && val.trim() !== '') {
+        eObj.visible = true;
+      }
+      onControlChange();
+    }
+
+    function initDefaultObjects() {
+      objects = [
+        {
+          id: 'obj-endearment',
+          kind: 'endearment',
+          text: document.getElementById('endearmentInput').value.trim(),
+          x: 400,
+          y: 195,
+          baseFontSize: 25,
+          scale: 1,
+          font: DEFAULT_FONT,
+          align: 'center',
+          letterSpacing: 0,
+          lineHeight: 1.25,
+          locked: false,
+          visible: true,
+          bounds: null
+        },
+        {
+          id: 'obj-name',
+          kind: 'name',
+          text: getFullName(),
+          x: 400,
+          y: 262,
+          baseFontSize: 52,
+          scale: 1,
+          font: DEFAULT_FONT,
+          align: 'center',
+          letterSpacing: 0,
+          lineHeight: 1.25,
+          locked: false,
+          visible: true,
+          bounds: null
+        },
+        {
+          id: 'obj-date',
+          kind: 'date',
+          text: getFormattedDate(),
+          x: 400,
+          y: 320,
+          baseFontSize: 23,
+          scale: 1,
+          font: DEFAULT_FONT,
+          align: 'center',
+          letterSpacing: 0,
+          lineHeight: 1.25,
+          locked: false,
+          visible: true,
+          bounds: null
+        },
+        {
+          id: 'obj-epitaph',
+          kind: 'epitaph',
+          text: document.getElementById('epitaphInput').value,
+          x: 400,
+          y: 382,
+          baseFontSize: 23,
+          scale: 1,
+          font: DEFAULT_FONT,
+          align: 'center',
+          letterSpacing: 0,
+          lineHeight: 1.25,
+          locked: false,
+          visible: true,
+          bounds: null
+        },
+        {
+          id: 'obj-graphics',
+          kind: 'graphics',
+          glyph: document.getElementById('graphicsSelect').value,
+          x: 400,
+          y: 445,
+          baseFontSize: 40,
+          scale: 1,
+          flipH: false,
+          flipV: false,
+          locked: false,
+          visible: false,
+          bounds: null
+        }
+      ];
+    }
+
+    function syncObjectsFromInputs() {
+      const endearmentVal = document.getElementById('endearmentInput').value;
+      const nameVal = getFullName();
+      const dateVal = getFormattedDate();
+      const epitaphVal = document.getElementById('epitaphInput').value;
+      const graphicsVal = document.getElementById('graphicsSelect').value;
+
+      const eObj = objects.find(o => o.kind === 'endearment');
+      if (eObj) {
+        eObj.text = endearmentVal;
+        eObj.visible = endearmentVal.trim() !== '';
+      }
+
+      const nObj = objects.find(o => o.kind === 'name');
+      if (nObj) {
+        nObj.text = nameVal;
+        nObj.visible = nameVal.trim() !== '';
+      }
+
+      const dObj = objects.find(o => o.kind === 'date');
+      if (dObj) {
+        dObj.text = dateVal;
+        dObj.visible = dateVal.trim() !== '';
+      }
+
+      const epObj = objects.find(o => o.kind === 'epitaph');
+      if (epObj) {
+        epObj.text = epitaphVal;
+        epObj.visible = epitaphVal.trim() !== '';
+      }
+
+      const gObj = objects.find(o => o.kind === 'graphics');
+      if (gObj) {
+        gObj.glyph = graphicsVal;
+        gObj.visible = graphicsVal !== 'none';
+      }
+    }
+
+    function syncDisabledStates() {
+      const eObj = objects.find(o => o.kind === 'endearment');
+      const nObj = objects.find(o => o.kind === 'name');
+      const dObj = objects.find(o => o.kind === 'date');
+      const epObj = objects.find(o => o.kind === 'epitaph');
+      const gObj = objects.find(o => o.kind === 'graphics');
+
+      const eDisabled = Boolean(eObj && eObj.locked);
+      document.getElementById('endearmentSelect').disabled = eDisabled;
+      document.getElementById('endearmentInput').disabled = eDisabled;
+
+      const nameDisabled = Boolean(nObj && nObj.locked);
+      document.getElementById('firstNameInput').disabled = nameDisabled;
+      document.getElementById('middleNameInput').disabled = nameDisabled;
+      document.getElementById('lastNameInput').disabled = nameDisabled;
+
+      const dateDisabled = Boolean(dObj && dObj.locked);
+      document.getElementById('birthMonthSelect').disabled = dateDisabled;
+      document.getElementById('birthDaySelect').disabled = dateDisabled;
+      document.getElementById('birthYearSelect').disabled = dateDisabled;
+      document.getElementById('passingMonthSelect').disabled = dateDisabled;
+      document.getElementById('passingDaySelect').disabled = dateDisabled;
+      document.getElementById('passingYearSelect').disabled = dateDisabled;
+      document.getElementById('dateFormatSelect').disabled = dateDisabled;
+
+      const epDisabled = Boolean(epObj && epObj.locked);
+      document.getElementById('epitaphSelect').disabled = epDisabled;
+      document.getElementById('epitaphInput').disabled = epDisabled;
+
+      document.getElementById('graphicsSelect').disabled = Boolean(gObj && gObj.locked);
+    }
+
+    function updateContextToolbar() {
+      const toolbar = document.getElementById('contextToolbar');
+      const textCtrls = document.getElementById('textToolbarControls');
+      const graphicCtrls = document.getElementById('graphicToolbarControls');
+      const lockBtn = document.getElementById('toolbarLockBtn');
+      const delBtn = document.getElementById('toolbarDeleteBtn');
+
+      const activeId = selectedObjectId || hoveredObjectId;
+      const obj = objects.find(o => o.id === activeId && o.visible);
+      if (!obj) {
+        toolbar.classList.remove('visible');
+        textCtrls.style.display = 'none';
+        graphicCtrls.style.display = 'none';
+        return;
+      }
+
+      toolbar.classList.add('visible');
+      lockBtn.textContent = obj.locked ? 'Unlock' : 'Lock';
+      lockBtn.classList.toggle('active', obj.locked);
+      delBtn.disabled = obj.locked;
+
+      if (obj.kind === 'graphics') {
+        textCtrls.style.display = 'none';
+        graphicCtrls.style.display = 'inline-flex';
+        document.getElementById('flipHBtn').classList.toggle('active', Boolean(obj.flipH));
+        document.getElementById('flipVBtn').classList.toggle('active', Boolean(obj.flipV));
+        document.getElementById('flipHBtn').disabled = obj.locked;
+        document.getElementById('flipVBtn').disabled = obj.locked;
+      } else {
+        textCtrls.style.display = 'inline-flex';
+        graphicCtrls.style.display = 'none';
+
+        const fontSel = document.getElementById('toolbarFontSelect');
+        fontSel.value = obj.font || DEFAULT_FONT;
+        fontSel.disabled = obj.locked;
+      }
+    }
+
+    function onToolbarFontChange(val) {
+      const targetId = selectedObjectId || hoveredObjectId;
+      const obj = objects.find(o => o.id === targetId && o.visible && o.kind !== 'graphics');
+      if (!obj || obj.locked) return;
+      selectedObjectId = obj.id;
+      recordHistory();
+      obj.font = val;
+      renderStoneItemList();
+      updateContextToolbar();
+      draw();
+    }
+
+    function flipSelectedGraphic(axis) {
+      const targetId = selectedObjectId || hoveredObjectId;
+      const obj = objects.find(o => o.id === targetId && o.visible && o.kind === 'graphics');
+      if (!obj || obj.locked) return;
+      selectedObjectId = obj.id;
+      recordHistory();
+      if (axis === 'h') {
+        obj.flipH = !obj.flipH;
+      } else if (axis === 'v') {
+        obj.flipV = !obj.flipV;
+      }
+      updateContextToolbar();
+      draw();
+    }
+
+    function toggleSelectedLock() {
+      const targetId = selectedObjectId || hoveredObjectId;
+      if (!targetId) return;
+      toggleObjectLock(targetId);
+    }
+
+    function deleteSelectedObject() {
+      const targetId = selectedObjectId || hoveredObjectId;
+      if (!targetId) return;
+      deleteObject(targetId);
+    }
+
+    function captureSnapshot() {
+      return {
+        shape: document.getElementById('shapeSelect').value,
+        material: { ...currentMaterial },
+        endearmentPreset: document.getElementById('endearmentSelect').value,
+        endearment: document.getElementById('endearmentInput').value,
+        firstName: document.getElementById('firstNameInput').value,
+        middleName: document.getElementById('middleNameInput').value,
+        lastName: document.getElementById('lastNameInput').value,
+        birthMonth: document.getElementById('birthMonthSelect').value,
+        birthDay: document.getElementById('birthDaySelect').value,
+        birthYear: document.getElementById('birthYearSelect').value,
+        passingMonth: document.getElementById('passingMonthSelect').value,
+        passingDay: document.getElementById('passingDaySelect').value,
+        passingYear: document.getElementById('passingYearSelect').value,
+        dateFormat: document.getElementById('dateFormatSelect').value,
+        epitaph: document.getElementById('epitaphInput').value,
+        graphics: document.getElementById('graphicsSelect').value,
+        selectedObjectId,
+        objects: objects.map(o => ({ ...o, bounds: null }))
+      };
+    }
+
+    function applySnapshot(snap) {
+      document.getElementById('shapeSelect').value = snap.shape;
+      currentMaterial = { ...snap.material };
+      document.querySelectorAll('.swatch').forEach(sw => {
+        sw.classList.toggle('active', sw.dataset.color.toLowerCase() === currentMaterial.color.toLowerCase());
+      });
+      document.getElementById('endearmentSelect').value = snap.endearmentPreset || 'In Loving Memory';
+      document.getElementById('endearmentInput').value = snap.endearment;
+      document.getElementById('firstNameInput').value = snap.firstName;
+      document.getElementById('middleNameInput').value = snap.middleName;
+      document.getElementById('lastNameInput').value = snap.lastName;
+      document.getElementById('birthMonthSelect').value = snap.birthMonth;
+      document.getElementById('birthDaySelect').value = snap.birthDay;
+      document.getElementById('birthYearSelect').value = snap.birthYear;
+      document.getElementById('passingMonthSelect').value = snap.passingMonth;
+      document.getElementById('passingDaySelect').value = snap.passingDay;
+      document.getElementById('passingYearSelect').value = snap.passingYear;
+      document.getElementById('dateFormatSelect').value = snap.dateFormat;
+      document.getElementById('epitaphInput').value = snap.epitaph;
+      document.getElementById('graphicsSelect').value = snap.graphics;
+
+      objects = snap.objects.map(o => ({ ...o, bounds: null }));
+      selectedObjectId = snap.selectedObjectId;
+
+      syncDisabledStates();
+      renderStoneItemList();
+      updateContextToolbar();
+      draw();
+    }
+
+    function recordHistory() {
+      undoStack.push(captureSnapshot());
+      if (undoStack.length > 50) undoStack.shift();
+      redoStack = [];
+      updateHistoryButtons();
+    }
+
+    function undo() {
+      if (undoStack.length === 0) return;
+      hideInlineEditor(false);
+      redoStack.push(captureSnapshot());
+      const prev = undoStack.pop();
+      applySnapshot(prev);
+      updateHistoryButtons();
+    }
+
+    function redo() {
+      if (redoStack.length === 0) return;
+      hideInlineEditor(false);
+      undoStack.push(captureSnapshot());
+      const next = redoStack.pop();
+      applySnapshot(next);
+      updateHistoryButtons();
+    }
+
+    function updateHistoryButtons() {
+      document.getElementById('undoBtn').disabled = undoStack.length === 0;
+      document.getElementById('redoBtn').disabled = redoStack.length === 0;
+    }
+
+    function onEpitaphSuggestionChange(val) {
+      if (!val) return;
+      const epObj = objects.find(o => o.kind === 'epitaph');
+      if (epObj && epObj.locked) return;
+      document.getElementById('epitaphInput').value = val;
+      onControlChange();
+    }
+
+    function onGraphicsDropdownChange(val) {
+      const gObj = objects.find(o => o.kind === 'graphics');
+      if (gObj && gObj.locked) return;
+      if (gObj && val !== 'none') {
+        gObj.visible = true;
+        selectedObjectId = gObj.id;
+      }
+      onControlChange();
+    }
+
+    function onControlChange() {
+      recordHistory();
+      syncObjectsFromInputs();
+      renderStoneItemList();
+      updateContextToolbar();
+      draw();
+    }
+
+    document.querySelectorAll('.swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        recordHistory();
+        document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+        sw.classList.add('active');
+        currentMaterial = {
+          color: sw.dataset.color,
+          text: sw.dataset.text
+        };
+        draw();
+      });
+    });
+
+    function toggleObjectLock(id) {
+      const obj = objects.find(o => o.id === id);
+      if (!obj) return;
+      recordHistory();
+      obj.locked = !obj.locked;
+      syncDisabledStates();
+      renderStoneItemList();
+      updateContextToolbar();
+      draw();
+    }
+
+    function deleteObject(id) {
+      const obj = objects.find(o => o.id === id);
+      if (!obj || obj.locked) return;
+      recordHistory();
+      if (obj.kind === 'extra') {
+        objects = objects.filter(o => o.id !== id);
+      } else {
+        obj.visible = false;
+        if (obj.kind === 'endearment') {
+          obj.text = '';
+          document.getElementById('endearmentInput').value = '';
+        } else if (obj.kind === 'name') {
+          obj.text = '';
+          document.getElementById('firstNameInput').value = '';
+          document.getElementById('middleNameInput').value = '';
+          document.getElementById('lastNameInput').value = '';
+        } else if (obj.kind === 'date') {
+          obj.text = '';
+          document.getElementById('birthMonthSelect').value = '';
+          document.getElementById('birthDaySelect').value = '';
+          document.getElementById('birthYearSelect').value = '';
+          document.getElementById('passingMonthSelect').value = '';
+          document.getElementById('passingDaySelect').value = '';
+          document.getElementById('passingYearSelect').value = '';
+        } else if (obj.kind === 'epitaph') {
+          obj.text = '';
+          document.getElementById('epitaphInput').value = '';
+          document.getElementById('epitaphSelect').value = '';
+        } else if (obj.kind === 'graphics') {
+          obj.glyph = 'none';
+          document.getElementById('graphicsSelect').value = 'none';
+        }
+      }
+      if (selectedObjectId === id) selectedObjectId = null;
+      if (hoveredObjectId === id) hoveredObjectId = null;
+      syncDisabledStates();
+      renderStoneItemList();
+      updateContextToolbar();
+      draw();
+    }
+
+    function addNewText() {
+      recordHistory();
+      const id = 'obj-extra-' + (extraCounter++);
+      objects.push({
+        id,
+        kind: 'extra',
+        text: 'Custom Inscription',
+        x: 400,
+        y: 300,
+        baseFontSize: 24,
+        scale: 1,
+        font: DEFAULT_FONT,
+        align: 'center',
+        letterSpacing: 0,
+        lineHeight: 1.25,
+        locked: false,
+        visible: true,
+        bounds: null
+      });
+      selectedObjectId = id;
+      renderStoneItemList();
+      updateContextToolbar();
+      draw();
+    }
+
+    function lockIconSvg(locked) {
+      if (locked) {
+        return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
+      }
+      return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>`;
+    }
+
+    function trashIconSvg() {
+      return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>`;
+    }
+
+    function getObjectLabel(obj) {
+      if (obj.kind === 'graphics') {
+        return `Graphic: ${GRAPHIC_LABELS[obj.glyph] || obj.glyph}`;
+      }
+      const singleLine = (obj.text || '').replace(/\n+/g, ' ').trim();
+      return `Text: ${singleLine || '(Empty)'}`;
+    }
+
+    function renderStoneItemList() {
+      const listEl = document.getElementById('stoneItemList');
+      listEl.innerHTML = '';
+
+      objects.filter(o => o.visible).forEach(obj => {
+        const row = document.createElement('div');
+        row.className = `stone-item-row ${obj.id === selectedObjectId ? 'selected' : ''}`;
+        row.onclick = () => {
+          selectedObjectId = obj.id;
+          renderStoneItemList();
+          updateContextToolbar();
+          draw();
+        };
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'stone-item-text';
+        textSpan.textContent = getObjectLabel(obj);
+
+        const actions = document.createElement('div');
+        actions.className = 'stone-item-actions';
+
+        const lockBtn = document.createElement('button');
+        lockBtn.type = 'button';
+        lockBtn.className = `item-icon-btn ${obj.locked ? 'locked' : ''}`;
+        lockBtn.title = obj.locked ? 'Unlock' : 'Lock';
+        lockBtn.innerHTML = lockIconSvg(obj.locked);
+        lockBtn.onclick = (e) => {
+          e.stopPropagation();
+          toggleObjectLock(obj.id);
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'item-icon-btn';
+        delBtn.title = 'Delete';
+        delBtn.disabled = obj.locked;
+        delBtn.innerHTML = trashIconSvg();
+        delBtn.onclick = (e) => {
+          e.stopPropagation();
+          deleteObject(obj.id);
+        };
+
+        actions.appendChild(lockBtn);
+        actions.appendChild(delBtn);
+
+        row.appendChild(textSpan);
+        row.appendChild(actions);
+        listEl.appendChild(row);
+      });
+    }
+
+    function drawStoneTexture(w, h) {
+      ctx.save();
+      for (let i = 0; i < 1800; i++) {
+        const x = Math.random() * w;
+        const y = Math.random() * h;
+        const alpha = Math.random() * 0.08;
+        ctx.fillStyle = Math.random() > 0.5 ? `rgba(255,255,255,${alpha})` : `rgba(0,0,0,${alpha})`;
+        ctx.fillRect(x, y, 2, 2);
+      }
+      ctx.restore();
+    }
+
+    function defineShapePath(shape) {
+      ctx.beginPath();
+      if (shape === 'flat') {
+        ctx.rect(60, 60, 680, 480);
+      } else if (shape === 'serpentine') {
+        ctx.moveTo(60, 540);
+        ctx.lineTo(60, 200);
+        ctx.quadraticCurveTo(400, 10, 740, 200);
+        ctx.lineTo(740, 540);
+        ctx.closePath();
+      } else if (shape === 'oval') {
+        ctx.ellipse(400, 300, 340, 230, 0, 0, Math.PI * 2);
+      }
+    }
+
+    function getObjectFontString(obj) {
+      const scale = obj.scale || 1;
+      const size = Math.max(12, Math.round(obj.baseFontSize * scale));
+      const f = obj.font || DEFAULT_FONT;
+      if (obj.kind === 'endearment') {
+        return `italic ${size}px ${f}`;
+      }
+      if (obj.kind === 'name') {
+        const nameSize = f.includes('Italianno') ? Math.round(size * 1.32) : size;
+        return `600 ${nameSize}px ${f}`;
+      }
+      if (obj.kind === 'epitaph') {
+        return `italic ${size}px ${f}`;
+      }
+      if (obj.kind === 'graphics') {
+        return `${size}px sans-serif`;
+      }
+      return `${size}px ${f}`;
+    }
+
+    function measureTextWithSpacing(text, spacing) {
+      const chars = [...text];
+      if (chars.length === 0) return 0;
+      let total = 0;
+      for (let i = 0; i < chars.length; i++) {
+        total += ctx.measureText(chars[i]).width;
+        if (i < chars.length - 1) total += spacing;
+      }
+      return total;
+    }
+
+    function drawTextWithSpacing(text, centerX, y, align, spacing) {
+      const chars = [...text];
+      const totalW = measureTextWithSpacing(text, spacing);
+      let startX = centerX - totalW / 2;
+      if (align === 'right') {
+        startX = centerX + totalW / 2 - totalW;
+      }
+
+      ctx.save();
+      ctx.textAlign = 'left';
+      let cursorX = startX;
+      for (let i = 0; i < chars.length; i++) {
+        ctx.fillText(chars[i], cursorX, y);
+        cursorX += ctx.measureText(chars[i]).width + spacing;
+      }
+      ctx.restore();
+    }
+
+    function computeObjectBounds(obj) {
+      ctx.save();
+      const fontStr = getObjectFontString(obj);
+      ctx.font = fontStr;
+      const fontPx = parseFloat(fontStr.match(/(\d+)px/)?.[1] || '24');
+
+      if (obj.kind === 'graphics') {
+        const w = Math.max(36, ctx.measureText(obj.glyph || '♥').width * 1.15);
+        const h = Math.max(36, fontPx * 1.15);
+        ctx.restore();
+        return {
+          left: obj.x - w / 2,
+          right: obj.x + w / 2,
+          top: obj.y - h / 2,
+          bottom: obj.y + h / 2,
+          width: w,
+          height: h
+        };
+      }
+
+      const spacing = obj.letterSpacing || 0;
+      const lhRatio = obj.lineHeight || 1.25;
+      const lines = (obj.text || '').split('\n');
+      const lineHeight = fontPx * lhRatio;
+      let maxW = 60;
+      lines.forEach(line => {
+        const w = measureTextWithSpacing(line || ' ', spacing);
+        if (w > maxW) maxW = w;
+      });
+      const totalH = Math.max(fontPx * 1.2, lines.length * lineHeight);
+      ctx.restore();
+
+      return {
+        left: obj.x - maxW / 2,
+        right: obj.x + maxW / 2,
+        top: obj.y - totalH / 2,
+        bottom: obj.y + totalH / 2,
+        width: maxW,
+        height: totalH
+      };
+    }
+
+    function getCornerHandles(bounds) {
+      const pad = 8;
+      const l = bounds.left - pad;
+      const r = bounds.right + pad;
+      const t = bounds.top - pad;
+      const b = bounds.bottom + pad;
+      return {
+        'resize-tl': { x: l, y: t },
+        'resize-tr': { x: r, y: t },
+        'resize-bl': { x: l, y: b },
+        'resize-br': { x: r, y: b }
+      };
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const shape = document.getElementById('shapeSelect').value;
+
+      ctx.save();
+      defineShapePath(shape);
+      ctx.fillStyle = currentMaterial.color;
+      ctx.fill();
+      ctx.clip();
+      drawStoneTexture(canvas.width, canvas.height);
+      ctx.restore();
+
+      ctx.save();
+      defineShapePath(shape);
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.stroke();
+      ctx.restore();
+
+      objects.forEach(obj => {
+        if (!obj.visible) {
+          obj.bounds = null;
+          return;
+        }
+
+        const bounds = computeObjectBounds(obj);
+        obj.bounds = bounds;
+
+        ctx.save();
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = currentMaterial.text;
+
+        if (obj.kind === 'graphics') {
+          ctx.save();
+          ctx.translate(obj.x, obj.y);
+          ctx.scale(obj.flipH ? -1 : 1, obj.flipV ? -1 : 1);
+          ctx.font = getObjectFontString(obj);
+          ctx.textAlign = 'center';
+          ctx.fillText(obj.glyph, 0, 0);
+          ctx.restore();
+        } else {
+          ctx.font = getObjectFontString(obj);
+          const fontPx = parseFloat(ctx.font.match(/(\d+)px/)?.[1] || '24');
+          const lhRatio = obj.lineHeight || 1.25;
+          const lineHeight = fontPx * lhRatio;
+          const spacing = obj.letterSpacing || 0;
+          const align = obj.align || 'center';
+          const lines = (obj.text || '').split('\n');
+          const startY = obj.y - ((lines.length - 1) * lineHeight) / 2;
+
+          lines.forEach((line, idx) => {
+            if (spacing === 0) {
+              ctx.textAlign = align;
+              let drawX = obj.x;
+              if (align === 'left') drawX = bounds.left;
+              if (align === 'right') drawX = bounds.right;
+              ctx.fillText(line, drawX, startY + idx * lineHeight);
+            } else {
+              drawTextWithSpacing(line, obj.x, startY + idx * lineHeight, align, spacing);
+            }
+          });
+        }
+
+        if (obj.id === selectedObjectId) {
+          const pad = 8;
+          const bx = bounds.left - pad;
+          const by = bounds.top - pad;
+          const bw = bounds.width + pad * 2;
+          const bh = bounds.height + pad * 2;
+
+          ctx.save();
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = obj.locked ? '#8B9B8E' : '#4A90E2';
+          ctx.lineWidth = 1.75;
+          ctx.strokeRect(bx, by, bw, bh);
+          ctx.restore();
+
+          if (!obj.locked) {
+            const handles = getCornerHandles(bounds);
+            Object.values(handles).forEach(pt => {
+              ctx.fillStyle = '#FFFFFF';
+              ctx.strokeStyle = '#4A90E2';
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.rect(pt.x - 5, pt.y - 5, 10, 10);
+              ctx.fill();
+              ctx.stroke();
+            });
+          }
+        }
+
+        ctx.restore();
+      });
+    }
+
+    function getCanvasPoint(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    function hitTestHandle(pt, obj) {
+      if (!obj || !obj.bounds || obj.locked) return null;
+      const handles = getCornerHandles(obj.bounds);
+      for (const [mode, hPt] of Object.entries(handles)) {
+        if (Math.abs(pt.x - hPt.x) <= 8 && Math.abs(pt.y - hPt.y) <= 8) {
+          return mode;
+        }
+      }
+      return null;
+    }
+
+    function hitTestObject(pt) {
+      for (let i = objects.length - 1; i >= 0; i--) {
+        const obj = objects[i];
+        if (!obj.visible || !obj.bounds) continue;
+        const pad = 8;
+        if (
+          pt.x >= obj.bounds.left - pad &&
+          pt.x <= obj.bounds.right + pad &&
+          pt.y >= obj.bounds.top - pad &&
+          pt.y <= obj.bounds.bottom + pad
+        ) {
+          return obj;
+        }
+      }
+      return null;
+    }
+
+    canvas.addEventListener('mousedown', (e) => {
+      if (inlineEditor.style.display === 'block') {
+        hideInlineEditor(true);
+      }
+
+      const pt = getCanvasPoint(e);
+
+      const currentSel = objects.find(o => o.id === selectedObjectId && o.visible);
+      const handleMode = hitTestHandle(pt, currentSel);
+      if (handleMode && currentSel) {
+        recordHistory();
+        interactionMode = handleMode;
+        activeObj = currentSel;
+        dragStart = pt;
+        startSnapshot = {
+          x: currentSel.x,
+          y: currentSel.y,
+          scale: currentSel.scale || 1,
+          w: currentSel.bounds.width,
+          h: currentSel.bounds.height
+        };
+        return;
+      }
+
+      const hit = hitTestObject(pt);
+      if (hit) {
+        selectedObjectId = hit.id;
+        renderStoneItemList();
+        updateContextToolbar();
+        if (!hit.locked) {
+          recordHistory();
+          interactionMode = 'move';
+          activeObj = hit;
+          dragStart = pt;
+          startSnapshot = {
+            x: hit.x,
+            y: hit.y,
+            scale: hit.scale || 1,
+            w: hit.bounds ? hit.bounds.width : 100,
+            h: hit.bounds ? hit.bounds.height : 40
+          };
+          canvas.style.cursor = 'grabbing';
+        }
+        draw();
+      } else {
+        selectedObjectId = null;
+        renderStoneItemList();
+        updateContextToolbar();
+        draw();
+      }
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      const pt = getCanvasPoint(e);
+
+      if (!interactionMode || !activeObj) {
+        const hoveredHit = hitTestObject(pt);
+        const nextHoverId = hoveredHit ? hoveredHit.id : null;
+        if (nextHoverId !== hoveredObjectId) {
+          hoveredObjectId = nextHoverId;
+          if (!selectedObjectId) {
+            updateContextToolbar();
+          }
+        }
+
+        const sel = objects.find(o => o.id === selectedObjectId && o.visible);
+        const hMode = hitTestHandle(pt, sel);
+        if (hMode === 'resize-tl' || hMode === 'resize-br') {
+          canvas.style.cursor = 'nwse-resize';
+        } else if (hMode === 'resize-tr' || hMode === 'resize-bl') {
+          canvas.style.cursor = 'nesw-resize';
+        } else if (hoveredHit) {
+          canvas.style.cursor = 'grab';
+        } else {
+          canvas.style.cursor = 'default';
+        }
+        return;
+      }
+
+      if (interactionMode === 'move') {
+        const dx = pt.x - dragStart.x;
+        const dy = pt.y - dragStart.y;
+        activeObj.x = Math.max(110, Math.min(690, startSnapshot.x + dx));
+        activeObj.y = Math.max(100, Math.min(500, startSnapshot.y + dy));
+        draw();
+      } else if (interactionMode.startsWith('resize-')) {
+        const dx = pt.x - startSnapshot.x;
+        const dy = pt.y - startSnapshot.y;
+        const signX = interactionMode.endsWith('r') ? 1 : -1;
+        const signY = interactionMode.includes('b') ? 1 : -1;
+        const rawDelta = Math.max(dx * signX, dy * signY);
+        const baseSpan = Math.max(startSnapshot.w, startSnapshot.h, 40);
+        const nextScale = Math.max(0.45, Math.min(2.4, startSnapshot.scale + rawDelta / baseSpan));
+        activeObj.scale = nextScale;
+        draw();
+      }
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (interactionMode) {
+        interactionMode = null;
+        activeObj = null;
+        canvas.style.cursor = 'default';
+      }
+    });
+
+    canvas.addEventListener('dblclick', (e) => {
+      e.preventDefault();
+      interactionMode = null;
+      activeObj = null;
+      const pt = getCanvasPoint(e);
+      const hit = hitTestObject(pt);
+      if (!hit || hit.locked || hit.kind === 'graphics') return;
+
+      selectedObjectId = hit.id;
+      renderStoneItemList();
+      updateContextToolbar();
+      draw();
+      openInlineEditor(hit);
+    });
+
+    function autoResizeInlineEditor() {
+      inlineEditor.style.height = 'auto';
+      inlineEditor.style.height = `${Math.max(38, inlineEditor.scrollHeight + 4)}px`;
+    }
+
+    function openInlineEditor(obj) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = rect.width / canvas.width;
+      const scaleY = rect.height / canvas.height;
+      const objFont = obj.font || DEFAULT_FONT;
+      const fontPx = Math.max(16, Math.round((obj.baseFontSize || 24) * (obj.scale || 1) * scaleY * 0.72));
+      const boxW = Math.max(220, (obj.bounds ? obj.bounds.width + 50 : 240) * scaleX);
+      const boxH = Math.max(42, (obj.bounds ? obj.bounds.height + 16 : 44) * scaleY);
+
+      inlineEditor.style.display = 'block';
+      inlineEditor.value = obj.text || '';
+      inlineEditor.dataset.objId = obj.id;
+      inlineEditor.style.fontFamily = objFont;
+      inlineEditor.style.fontSize = `${fontPx}px`;
+      inlineEditor.style.lineHeight = String(obj.lineHeight || 1.25);
+      inlineEditor.style.textAlign = obj.align || 'center';
+      inlineEditor.style.width = `${boxW}px`;
+      inlineEditor.style.height = `${boxH}px`;
+      inlineEditor.style.left = `${(obj.x * scaleX) - (boxW / 2)}px`;
+      inlineEditor.style.top = `${(obj.y * scaleY) - (boxH / 2)}px`;
+      autoResizeInlineEditor();
+      inlineEditor.focus();
+      inlineEditor.select();
+    }
+
+    function hideInlineEditor(commit) {
+      const id = inlineEditor.dataset.objId;
+      if (inlineEditor.style.display === 'none') return;
+      inlineEditor.style.display = 'none';
+      if (!commit || !id) return;
+
+      const obj = objects.find(o => o.id === id);
+      if (!obj || obj.locked) return;
+
+      recordHistory();
+      obj.text = inlineEditor.value;
+
+      if (obj.kind === 'endearment') {
+        document.getElementById('endearmentInput').value = obj.text.replace(/\n+/g, ' ');
+        obj.visible = obj.text.trim() !== '';
+      } else if (obj.kind === 'epitaph') {
+        document.getElementById('epitaphInput').value = obj.text;
+        obj.visible = obj.text.trim() !== '';
+      } else if (obj.kind === 'name') {
+        const parts = obj.text.replace(/\n+/g, ' ').trim().split(/\s+/).filter(Boolean);
+        document.getElementById('firstNameInput').value = parts[0] || '';
+        document.getElementById('middleNameInput').value = parts.length > 2 ? parts.slice(1, -1).join(' ') : '';
+        document.getElementById('lastNameInput').value = parts.length > 1 ? parts[parts.length - 1] : '';
+        obj.visible = obj.text.trim() !== '';
+      } else if (obj.kind === 'date') {
+        obj.visible = obj.text.trim() !== '';
+      }
+
+      renderStoneItemList();
+      updateContextToolbar();
+      draw();
+    }
+
+    inlineEditor.addEventListener('input', () => {
+      autoResizeInlineEditor();
+    });
+
+    inlineEditor.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        hideInlineEditor(false);
+      }
+    });
+
+    inlineEditor.addEventListener('blur', () => {
+      if (inlineEditor.style.display === 'block') {
+        hideInlineEditor(true);
+      }
+    });
+
+    function downloadImage() {
+      const prevSelected = selectedObjectId;
+      selectedObjectId = null;
+      updateContextToolbar();
+      draw();
+
+      const link = document.createElement('a');
+      link.download = 'memorial-design.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+
+      selectedObjectId = prevSelected;
+      updateContextToolbar();
+      draw();
+    }
+
+    function resetDesign() {
+      recordHistory();
+      hideInlineEditor(false);
+      document.getElementById('shapeSelect').value = 'serpentine';
+      currentMaterial = { color: '#181818', text: '#F2EFE9' };
+      document.querySelectorAll('.swatch').forEach((sw, idx) => {
+        sw.classList.toggle('active', idx === 0);
+      });
+      document.getElementById('endearmentSelect').value = 'In Loving Memory';
+      document.getElementById('endearmentInput').value = 'In Loving Memory';
+      document.getElementById('firstNameInput').value = 'First';
+      document.getElementById('middleNameInput').value = '';
+      document.getElementById('lastNameInput').value = 'Last';
+
+      document.getElementById('birthMonthSelect').value = '09';
+      document.getElementById('birthDaySelect').value = '21';
+      document.getElementById('birthYearSelect').value = '1955';
+      document.getElementById('passingMonthSelect').value = '09';
+      document.getElementById('passingDaySelect').value = '21';
+      document.getElementById('passingYearSelect').value = '2020';
+      document.getElementById('dateFormatSelect').value = 'spelled_out';
+
+      document.getElementById('epitaphSelect').value = '';
+      document.getElementById('epitaphInput').value = 'Forever in our hearts';
+      document.getElementById('graphicsSelect').value = 'none';
+      selectedObjectId = null;
+      hoveredObjectId = null;
+
+      initDefaultObjects();
+      syncObjectsFromInputs();
+      syncDisabledStates();
+      renderStoneItemList();
+      updateContextToolbar();
+      draw();
+    }
+
+    populateDateDropdowns();
+    initDefaultObjects();
+    syncObjectsFromInputs();
+    syncDisabledStates();
+    renderStoneItemList();
+    updateContextToolbar();
+    document.fonts.ready.then(draw);
+    draw();
+  </script>
+</body>
+</html>
