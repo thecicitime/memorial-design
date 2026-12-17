@@ -173,8 +173,12 @@
       order: 1;
       display: flex;
       flex-direction: column;
+      justify-content: center;
+      align-items: center;
       min-height: 0;
       min-width: 0;
+      padding: 12px 24px;
+      gap: 8px;
       background:
         radial-gradient(circle at 20% 20%, rgba(139, 155, 142, 0.08), transparent 45%),
         radial-gradient(circle at 80% 80%, rgba(194, 136, 118, 0.08), transparent 45%),
@@ -184,20 +188,35 @@
     .canvas-area {
       position: relative;
       flex: 1;
+      width: 100%;
       min-height: 0;
       min-width: 0;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 44px 24px 12px;
       overflow: hidden;
     }
 
-    .below-stone-bar {
+    /* Slot directly above the stone (outside the stone) */
+    .above-stone-bar {
       flex-shrink: 0;
-      padding: 8px 24px 18px;
+      width: 100%;
+      min-height: 40px;
       display: flex;
       justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 25;
+    }
+
+    /* Slot directly below the stone */
+    .below-stone-bar {
+      flex-shrink: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding-top: 2px;
+      padding-bottom: 4px;
     }
 
     .add-buttons-row {
@@ -433,20 +452,15 @@
       color: var(--olive);
     }
 
-    /* Floating object edit toolbar positioned directly above the active object */
+    /* Object edit toolbar centered outside and close above the stone */
     .context-toolbar {
-      position: absolute;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
       display: none;
       align-items: center;
       gap: 8px;
       background: #FFFFFF;
       border: 1px solid #CFCAC0;
       padding: 5px 10px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-      z-index: 25;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
       white-space: nowrap;
     }
     .context-toolbar.visible {
@@ -521,7 +535,7 @@
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 24px 48px rgba(17, 17, 17, 0.16));
+      filter: drop-shadow(0 20px 40px rgba(17, 17, 17, 0.14));
       cursor: default;
     }
 
@@ -646,12 +660,15 @@
         height: 54dvh;
         min-height: 300px;
         max-height: 62dvh;
+        padding: 8px 14px;
+        gap: 6px;
       }
-      .canvas-area {
-        padding: 36px 14px 8px;
+      .above-stone-bar {
+        min-height: 36px;
       }
       .below-stone-bar {
-        padding: 6px 14px 12px;
+        padding-top: 0;
+        padding-bottom: 2px;
       }
       .sidebar {
         order: 2;
@@ -701,8 +718,8 @@
 
   <main>
     <div class="stage-column">
-      <section class="canvas-area" id="canvasArea">
-        <!-- Floating object edit toolbar positioned directly above the active object -->
+      <!-- Object edit toolbar placed outside and close above the stone -->
+      <div class="above-stone-bar">
         <div class="context-toolbar" id="contextToolbar">
           <span id="textToolbarControls" style="display:none; align-items:center; gap:8px;">
             <select id="toolbarFontSelect" class="toolbar-select" onchange="onToolbarFontChange(this.value)">
@@ -737,13 +754,16 @@
           <button type="button" class="toolbar-btn" id="toolbarLockBtn" title="Lock / Unlock" onclick="toggleSelectedLock()">Lock</button>
           <button type="button" class="toolbar-btn" id="toolbarDeleteBtn" title="Delete" onclick="deleteSelectedObject()">🗑</button>
         </div>
+      </div>
 
+      <section class="canvas-area" id="canvasArea">
         <div class="canvas-wrapper" id="canvasWrapper">
           <canvas id="designCanvas" width="800" height="600"></canvas>
           <textarea id="inlineTextEditor" class="inline-text-editor" rows="1"></textarea>
         </div>
       </section>
 
+      <!-- Add Text / Add Graphic placed closely below the stone -->
       <div class="below-stone-bar">
         <div class="add-buttons-row">
           <button type="button" class="btn-white-box" onclick="addNewText()">Add Text</button>
@@ -900,7 +920,6 @@
     const canvas = document.getElementById('designCanvas');
     const ctx = canvas.getContext('2d');
     const inlineEditor = document.getElementById('inlineTextEditor');
-    const canvasArea = document.getElementById('canvasArea');
     const contextToolbar = document.getElementById('contextToolbar');
 
     const MONTHS = [
@@ -1217,34 +1236,6 @@
       document.getElementById('epitaphInput').disabled = epDisabled;
     }
 
-    function positionContextToolbar(obj) {
-      if (!obj || !obj.bounds) return;
-      const areaRect = canvasArea.getBoundingClientRect();
-      const cRect = getCanvasContentRect();
-      const scaleX = cRect.width / canvas.width;
-      const scaleY = cRect.height / canvas.height;
-
-      const objCenterScreenX = cRect.left + obj.x * scaleX;
-      const objTopScreenY = cRect.top + (obj.bounds.top - 8) * scaleY;
-
-      const relX = objCenterScreenX - areaRect.left;
-      const relY = objTopScreenY - areaRect.top;
-
-      contextToolbar.style.display = 'inline-flex';
-      contextToolbar.style.visibility = 'hidden';
-
-      const tbWidth = contextToolbar.offsetWidth || 260;
-      const tbHeight = contextToolbar.offsetHeight || 36;
-      const minLeft = tbWidth / 2 + 12;
-      const maxLeft = Math.max(minLeft, areaRect.width - tbWidth / 2 - 12);
-      const clampedX = Math.max(minLeft, Math.min(maxLeft, relX));
-      const clampedY = Math.max(8, Math.min(areaRect.height - tbHeight - 8, relY - tbHeight - 8));
-
-      contextToolbar.style.left = `${clampedX}px`;
-      contextToolbar.style.top = `${clampedY}px`;
-      contextToolbar.style.visibility = 'visible';
-    }
-
     function updateContextToolbar() {
       const textCtrls = document.getElementById('textToolbarControls');
       const graphicCtrls = document.getElementById('graphicToolbarControls');
@@ -1255,7 +1246,6 @@
       const obj = objects.find(o => o.id === activeId && o.visible);
       if (!obj) {
         contextToolbar.classList.remove('visible');
-        contextToolbar.style.display = 'none';
         textCtrls.style.display = 'none';
         graphicCtrls.style.display = 'none';
         return;
@@ -1281,8 +1271,6 @@
         fontSel.value = obj.font || DEFAULT_FONT;
         fontSel.disabled = obj.locked;
       }
-
-      positionContextToolbar(obj);
     }
 
     function onToolbarFontChange(val) {
@@ -1982,7 +1970,6 @@
         activeObj.x = Math.max(110, Math.min(690, startSnapshot.x + dx));
         activeObj.y = Math.max(100, Math.min(500, startSnapshot.y + dy));
         draw();
-        updateContextToolbar();
       } else if (interactionMode.startsWith('resize-')) {
         const dx = pt.x - startSnapshot.x;
         const dy = pt.y - startSnapshot.y;
@@ -1993,7 +1980,6 @@
         const nextScale = Math.max(0.45, Math.min(2.4, startSnapshot.scale + rawDelta / baseSpan));
         activeObj.scale = nextScale;
         draw();
-        updateContextToolbar();
       }
     });
 
