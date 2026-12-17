@@ -31,6 +31,7 @@
       display: flex;
       flex-direction: column;
       height: 100vh;
+      overflow: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -79,11 +80,14 @@
     header {
       background: var(--panel);
       border-bottom: 1px solid var(--border);
-      padding: 16px 28px;
+      padding: 14px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-shrink: 0;
+      gap: 16px;
+      flex-wrap: wrap;
+      z-index: 30;
     }
 
     header h1 {
@@ -96,8 +100,32 @@
 
     .header-actions {
       display: flex;
-      gap: 10px;
+      gap: 14px;
       align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-header-history {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 6px 4px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s ease;
+    }
+    .btn-header-history:hover:not(:disabled) {
+      opacity: 0.65;
+    }
+    .btn-header-history:disabled {
+      color: #9E9E9E;
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     .btn-reset {
@@ -135,43 +163,77 @@
 
     main {
       display: grid;
-      grid-template-columns: 450px 1fr;
+      grid-template-columns: 1fr 450px;
       flex: 1;
+      min-height: 0;
       overflow: hidden;
     }
 
-    .sidebar {
-      background: var(--panel);
-      border-right: 1px solid var(--border);
-      padding: 20px;
-      overflow-y: auto;
+    .stage-column {
+      order: 1;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      min-height: 0;
+      min-width: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(139, 155, 142, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(194, 136, 118, 0.08), transparent 45%),
+        var(--canvas-bg);
     }
 
-    .history-row {
+    .canvas-area {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      min-width: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 44px 24px 12px;
+      overflow: hidden;
+    }
+
+    .below-stone-bar {
+      flex-shrink: 0;
+      padding: 8px 24px 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .add-buttons-row {
+      width: 100%;
+      max-width: 680px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    .btn-history {
-      background: var(--olive);
-      color: #FFFFFF;
-      border: 1px solid var(--olive);
-      padding: 9px 10px;
+    .btn-white-box {
+      width: 100%;
+      background: #FFFFFF;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
-      transition: background 0.15s ease, opacity 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .btn-history:hover:not(:disabled) {
-      background: var(--olive-hover);
+    .btn-white-box:hover {
+      background: #FAF9F6;
+      border-color: var(--muted);
     }
-    .btn-history:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+
+    .sidebar {
+      order: 2;
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
     }
 
     .control-group {
@@ -248,9 +310,19 @@
       cursor: not-allowed;
     }
 
-    textarea {
-      resize: vertical;
-      min-height: 66px;
+    .custom-field-wrap {
+      display: none;
+      margin-top: 4px;
+    }
+    .custom-field-wrap.visible {
+      display: block;
+    }
+
+    textarea.resizable-input {
+      resize: both;
+      min-height: 44px;
+      min-width: 100%;
+      max-width: 100%;
       line-height: 1.45;
     }
 
@@ -361,38 +433,10 @@
       color: var(--olive);
     }
 
-    .btn-add-text {
-      width: 100%;
-      background: #6D7E52;
-      color: #FFFFFF;
-      border: 1px solid #6D7E52;
-      padding: 10px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-    .btn-add-text:hover {
-      background: var(--olive-hover);
-    }
-
-    .canvas-area {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 58px 40px 40px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(139, 155, 142, 0.08), transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(194, 136, 118, 0.08), transparent 45%),
-        var(--canvas-bg);
-      overflow: auto;
-    }
-
-    /* Floating hover/selection toolbar directly above the memorial stone (no layout shift) */
+    /* Floating object edit toolbar positioned directly above the active object */
     .context-toolbar {
       position: absolute;
-      top: 14px;
+      top: 10px;
       left: 50%;
       transform: translateX(-50%);
       display: none;
@@ -400,8 +444,8 @@
       gap: 8px;
       background: #FFFFFF;
       border: 1px solid #CFCAC0;
-      padding: 6px 12px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      padding: 5px 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
       z-index: 25;
       white-space: nowrap;
     }
@@ -411,13 +455,13 @@
 
     .toolbar-divider {
       width: 1px;
-      height: 20px;
+      height: 18px;
       background: #DFDBD2;
       margin: 0 2px;
     }
 
     .toolbar-select {
-      padding: 5px 8px;
+      padding: 4px 8px;
       font-size: 12px;
       border: 1px solid #CFCAC0;
       background: #FFFFFF;
@@ -429,7 +473,7 @@
       background: #FFFFFF;
       color: #111111;
       border: 1px solid #DCD7CD;
-      padding: 5px 8px;
+      padding: 4px 8px;
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
@@ -464,14 +508,19 @@
 
     .canvas-wrapper {
       position: relative;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
+      width: 100%;
+      height: 100%;
     }
 
     canvas {
+      width: 100%;
+      height: 100%;
       max-width: 100%;
       max-height: 100%;
+      object-fit: contain;
       filter: drop-shadow(0 24px 48px rgba(17, 17, 17, 0.16));
       cursor: default;
     }
@@ -492,11 +541,130 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
 
+    /* Graphic Picker Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 440px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .modal-header h2 {
+      font-family: 'EB Garamond', serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--muted);
+      padding: 4px 6px;
+    }
+    .modal-close:hover {
+      color: var(--text);
+    }
+
+    .graphic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .graphic-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .graphic-card:hover {
+      background: var(--bg);
+      border-color: var(--olive);
+    }
+    .graphic-card .glyph {
+      font-size: 30px;
+      line-height: 1.2;
+      color: var(--text);
+    }
+    .graphic-card .label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Portrait / Narrow layout: stone stays fixed on top while only the menu scrolls */
     @media (max-width: 1020px) {
-      main { grid-template-columns: 1fr; overflow-y: auto; }
-      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
-      .date-grid { grid-template-columns: 1fr; }
-      .canvas-area { padding: 56px 24px 24px; }
+      body {
+        height: 100dvh;
+        overflow: hidden;
+      }
+      main {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .stage-column {
+        order: 1;
+        flex: 0 0 auto;
+        height: 54dvh;
+        min-height: 300px;
+        max-height: 62dvh;
+      }
+      .canvas-area {
+        padding: 36px 14px 8px;
+      }
+      .below-stone-bar {
+        padding: 6px 14px 12px;
+      }
+      .sidebar {
+        order: 2;
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+      .date-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -505,6 +673,20 @@
   <header>
     <h1>Memorial Design Studio</h1>
     <div class="header-actions">
+      <button type="button" class="btn-header-history" id="undoBtn" onclick="undo()" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 14 4 9 9 4"></polyline>
+          <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+        </svg>
+        <span>Undo</span>
+      </button>
+      <button type="button" class="btn-header-history" id="redoBtn" onclick="redo()" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 14 20 9 15 4"></polyline>
+          <path d="M4 20v-7a4 4 0 0 1 4-4h12"></path>
+        </svg>
+        <span>Redo</span>
+      </button>
       <button type="button" class="btn-reset" onclick="resetDesign()">Reset</button>
       <button type="button" class="btn-download" onclick="downloadImage()">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -518,14 +700,62 @@
   </header>
 
   <main>
-    <aside class="sidebar">
-      <div class="history-row">
-        <button type="button" class="btn-history" id="undoBtn" onclick="undo()" disabled>↵ Undo</button>
-        <button type="button" class="btn-history" id="redoBtn" onclick="redo()" disabled>Redo ↷</button>
-      </div>
+    <div class="stage-column">
+      <section class="canvas-area" id="canvasArea">
+        <!-- Floating object edit toolbar positioned directly above the active object -->
+        <div class="context-toolbar" id="contextToolbar">
+          <span id="textToolbarControls" style="display:none; align-items:center; gap:8px;">
+            <select id="toolbarFontSelect" class="toolbar-select" onchange="onToolbarFontChange(this.value)">
+              <option value="'EB Garamond', serif">EB Garamond</option>
+              <option value="'Italianno', cursive">Italianno</option>
+              <option value="'Inter', sans-serif">Inter</option>
+            </select>
+          </span>
 
+          <span id="graphicToolbarControls" style="display:none; align-items:center; gap:8px;">
+            <span class="toolbar-label">Flip Graphic</span>
+            <button type="button" class="toolbar-btn" id="flipHBtn" title="Flip Horizontal" onclick="flipSelectedGraphic('h')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <polyline points="9 8 5 12 9 16"></polyline>
+                <polyline points="15 8 19 12 15 16"></polyline>
+              </svg>
+              <span>Left / Right</span>
+            </button>
+            <button type="button" class="toolbar-btn" id="flipVBtn" title="Flip Vertical" onclick="flipSelectedGraphic('v')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"></path>
+                <polyline points="8 9 12 5 16 9"></polyline>
+                <polyline points="8 15 12 19 16 15"></polyline>
+              </svg>
+              <span>Up / Down</span>
+            </button>
+          </span>
+
+          <div class="toolbar-divider"></div>
+
+          <button type="button" class="toolbar-btn" id="toolbarLockBtn" title="Lock / Unlock" onclick="toggleSelectedLock()">Lock</button>
+          <button type="button" class="toolbar-btn" id="toolbarDeleteBtn" title="Delete" onclick="deleteSelectedObject()">🗑</button>
+        </div>
+
+        <div class="canvas-wrapper" id="canvasWrapper">
+          <canvas id="designCanvas" width="800" height="600"></canvas>
+          <textarea id="inlineTextEditor" class="inline-text-editor" rows="1"></textarea>
+        </div>
+      </section>
+
+      <div class="below-stone-bar">
+        <div class="add-buttons-row">
+          <button type="button" class="btn-white-box" onclick="addNewText()">Add Text</button>
+          <button type="button" class="btn-white-box" onclick="openGraphicModal()">Add Graphic</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <!-- 1. Memorial Style -->
       <div class="control-group">
-        <label for="shapeSelect">Shape</label>
+        <label for="shapeSelect">Memorial Style</label>
         <select id="shapeSelect" onchange="onControlChange()">
           <option value="serpentine">Serpentine Top</option>
           <option value="flat">Flat Marker</option>
@@ -533,6 +763,7 @@
         </select>
       </div>
 
+      <!-- 2. Color -->
       <div class="control-group">
         <label>Color</label>
         <div class="swatch-row" id="materialSwatches">
@@ -544,17 +775,7 @@
         </div>
       </div>
 
-      <div class="control-group">
-        <label for="endearmentSelect">Endearment</label>
-        <select id="endearmentSelect" onchange="onEndearmentPresetChange(this.value)">
-          <option value="In Loving Memory" selected>In Loving Memory</option>
-          <option value="Loving Mother">Loving Mother</option>
-          <option value="Loving Father">Loving Father</option>
-          <option value="Forever in Our Hearts">Forever in Our Hearts</option>
-        </select>
-        <input type="text" id="endearmentInput" value="In Loving Memory" oninput="onControlChange()" />
-      </div>
-
+      <!-- 3. Name -->
       <div class="grid-3">
         <div class="control-group">
           <label for="firstNameInput">FIRST NAME</label>
@@ -570,6 +791,7 @@
         </div>
       </div>
 
+      <!-- 4. Date -->
       <div class="date-grid">
         <div class="control-group">
           <label for="birthMonthSelect">BIRTH DATE</label>
@@ -600,85 +822,86 @@
         </div>
       </div>
 
+      <!-- 5. Endearment -->
+      <div class="control-group">
+        <label for="endearmentSelect">Endearment</label>
+        <select id="endearmentSelect" onchange="onEndearmentPresetChange(this.value)">
+          <option value="In Loving Memory" selected>In Loving Memory</option>
+          <option value="Loving Mother">Loving Mother</option>
+          <option value="Loving Father">Loving Father</option>
+          <option value="Forever in Our Hearts">Forever in Our Hearts</option>
+          <option value="__custom__">Custom Endearment</option>
+        </select>
+        <div class="custom-field-wrap" id="customEndearmentWrap">
+          <textarea id="endearmentInput" class="resizable-input" placeholder="Enter custom endearment..." oninput="onControlChange()">In Loving Memory</textarea>
+        </div>
+      </div>
+
+      <!-- 6. Epitaph -->
       <div class="control-group">
         <label for="epitaphSelect">Epitaph</label>
         <select id="epitaphSelect" onchange="onEpitaphSuggestionChange(this.value)">
-          <option value="">Choose a suggestion</option>
-          <option value="Forever in our hearts">Forever in our hearts</option>
+          <option value="Forever in our hearts" selected>Forever in our hearts</option>
           <option value="Always remembered, never forgotten">Always remembered, never forgotten</option>
           <option value="In loving memory of a life well lived">In loving memory of a life well lived</option>
           <option value="Rest in peace, dear one">Rest in peace, dear one</option>
+          <option value="__custom__">Custom Epitaph</option>
         </select>
-        <textarea id="epitaphInput" oninput="onControlChange()">Forever in our hearts</textarea>
+        <div class="custom-field-wrap" id="customEpitaphWrap">
+          <textarea id="epitaphInput" class="resizable-input" placeholder="Enter custom epitaph..." oninput="onControlChange()">Forever in our hearts</textarea>
+        </div>
       </div>
 
-      <div class="control-group">
-        <label for="graphicsSelect">Graphics</label>
-        <select id="graphicsSelect" onchange="onGraphicsDropdownChange(this.value)">
-          <option value="none">None</option>
-          <option value="✦">Star</option>
-          <option value="✝">Cross</option>
-          <option value="🕊">Dove</option>
-          <option value="❀">Flower</option>
-          <option value="♥">Heart</option>
-        </select>
-      </div>
-
+      <!-- 7. On The Stone -->
       <section class="stone-items-card">
         <div class="stone-items-title">On The Stone</div>
         <div class="stone-item-list" id="stoneItemList"></div>
-        <button type="button" class="btn-add-text" onclick="addNewText()">+ Add New Text</button>
       </section>
     </aside>
-
-    <section class="canvas-area">
-      <!-- Floating hover/selection toolbar directly above the memorial stone -->
-      <div class="context-toolbar" id="contextToolbar">
-        <span id="textToolbarControls" style="display:none; align-items:center; gap:8px;">
-          <select id="toolbarFontSelect" class="toolbar-select" onchange="onToolbarFontChange(this.value)">
-            <option value="'EB Garamond', serif">EB Garamond</option>
-            <option value="'Italianno', cursive">Italianno</option>
-            <option value="'Inter', sans-serif">Inter</option>
-          </select>
-        </span>
-
-        <span id="graphicToolbarControls" style="display:none; align-items:center; gap:8px;">
-          <span class="toolbar-label">Flip Graphic</span>
-          <button type="button" class="toolbar-btn" id="flipHBtn" title="Flip Horizontal" onclick="flipSelectedGraphic('h')">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14"></path>
-              <polyline points="9 8 5 12 9 16"></polyline>
-              <polyline points="15 8 19 12 15 16"></polyline>
-            </svg>
-            <span>Left / Right</span>
-          </button>
-          <button type="button" class="toolbar-btn" id="flipVBtn" title="Flip Vertical" onclick="flipSelectedGraphic('v')">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 5v14"></path>
-              <polyline points="8 9 12 5 16 9"></polyline>
-              <polyline points="8 15 12 19 16 15"></polyline>
-            </svg>
-            <span>Up / Down</span>
-          </button>
-        </span>
-
-        <div class="toolbar-divider"></div>
-
-        <button type="button" class="toolbar-btn" id="toolbarLockBtn" title="Lock / Unlock" onclick="toggleSelectedLock()">Lock</button>
-        <button type="button" class="toolbar-btn" id="toolbarDeleteBtn" title="Delete" onclick="deleteSelectedObject()">🗑</button>
-      </div>
-
-      <div class="canvas-wrapper" id="canvasWrapper">
-        <canvas id="designCanvas" width="800" height="600"></canvas>
-        <textarea id="inlineTextEditor" class="inline-text-editor" rows="1"></textarea>
-      </div>
-    </section>
   </main>
+
+  <!-- Graphic Selection Modal -->
+  <div class="modal-overlay" id="graphicModal" onclick="handleModalBackdropClick(event)">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="graphicModalTitle">
+      <div class="modal-header">
+        <h2 id="graphicModalTitle">Select a Graphic</h2>
+        <button type="button" class="modal-close" onclick="closeGraphicModal()" aria-label="Close">×</button>
+      </div>
+      <div class="graphic-grid">
+        <button type="button" class="graphic-card" onclick="addGraphicFromModal('✦')">
+          <span class="glyph">✦</span>
+          <span class="label">Star</span>
+        </button>
+        <button type="button" class="graphic-card" onclick="addGraphicFromModal('✝')">
+          <span class="glyph">✝</span>
+          <span class="label">Cross</span>
+        </button>
+        <button type="button" class="graphic-card" onclick="addGraphicFromModal('🕊')">
+          <span class="glyph">🕊</span>
+          <span class="label">Dove</span>
+        </button>
+        <button type="button" class="graphic-card" onclick="addGraphicFromModal('❀')">
+          <span class="glyph">❀</span>
+          <span class="label">Flower</span>
+        </button>
+        <button type="button" class="graphic-card" onclick="addGraphicFromModal('♥')">
+          <span class="glyph">♥</span>
+          <span class="label">Heart</span>
+        </button>
+        <button type="button" class="graphic-card" onclick="addGraphicFromModal('☀')">
+          <span class="glyph">☀</span>
+          <span class="label">Sun</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const canvas = document.getElementById('designCanvas');
     const ctx = canvas.getContext('2d');
     const inlineEditor = document.getElementById('inlineTextEditor');
+    const canvasArea = document.getElementById('canvasArea');
+    const contextToolbar = document.getElementById('contextToolbar');
 
     const MONTHS = [
       { num: '01', name: 'January', short: 'Jan.' },
@@ -700,13 +923,15 @@
       '✝': 'Cross',
       '🕊': 'Dove',
       '❀': 'Flower',
-      '♥': 'Heart'
+      '♥': 'Heart',
+      '☀': 'Sun'
     };
 
     const DEFAULT_FONT = "'EB Garamond', serif";
 
     let currentMaterial = { color: '#181818', text: '#F2EFE9' };
     let extraCounter = 1;
+    let graphicCounter = 1;
 
     let objects = [];
     let selectedObjectId = null;
@@ -783,22 +1008,18 @@
       if (fmt === 'year_only') {
         return yVal || (mName && dNum ? `${mName} ${dNum}` : mName || dNum || '');
       }
-
       if (fmt === 'slash_mdy') {
         if (mNum && dNum && yVal) return `${mNum}/${dNum}/${yVal}`;
         if (mNum && yVal) return `${mNum}/${yVal}`;
         if (mNum && dNum) return `${mNum}/${dNum}`;
         return yVal || mNum || dNum || '';
       }
-
       if (fmt === 'short_month') {
         if (mShort && dNum && yVal) return `${mShort} ${dNum}, ${yVal}`;
         if (mShort && yVal) return `${mShort} ${yVal}`;
         if (mShort && dNum) return `${mShort} ${dNum}`;
         return mShort || yVal || dNum || '';
       }
-
-      // spelled_out: September 21, 2015
       if (mName && dNum && yVal) return `${mName} ${dNum}, ${yVal}`;
       if (mName && yVal) return `${mName} ${yVal}`;
       if (mName && dNum) return `${mName} ${dNum}`;
@@ -833,12 +1054,36 @@
       return birthFormatted || passingFormatted || '';
     }
 
+    function syncCustomFieldVisibility() {
+      const eVal = document.getElementById('endearmentSelect').value;
+      document.getElementById('customEndearmentWrap').classList.toggle('visible', eVal === '__custom__');
+
+      const epVal = document.getElementById('epitaphSelect').value;
+      document.getElementById('customEpitaphWrap').classList.toggle('visible', epVal === '__custom__');
+    }
+
     function onEndearmentPresetChange(val) {
       const eObj = objects.find(o => o.kind === 'endearment');
       if (eObj && eObj.locked) return;
-      document.getElementById('endearmentInput').value = val;
-      if (eObj && val.trim() !== '') {
-        eObj.visible = true;
+      syncCustomFieldVisibility();
+      if (val !== '__custom__') {
+        document.getElementById('endearmentInput').value = val;
+        if (eObj && val.trim() !== '') eObj.visible = true;
+      } else {
+        document.getElementById('endearmentInput').focus();
+      }
+      onControlChange();
+    }
+
+    function onEpitaphSuggestionChange(val) {
+      const epObj = objects.find(o => o.kind === 'epitaph');
+      if (epObj && epObj.locked) return;
+      syncCustomFieldVisibility();
+      if (val !== '__custom__') {
+        document.getElementById('epitaphInput').value = val;
+        if (epObj && val.trim() !== '') epObj.visible = true;
+      } else {
+        document.getElementById('epitaphInput').focus();
       }
       onControlChange();
     }
@@ -908,20 +1153,6 @@
           locked: false,
           visible: true,
           bounds: null
-        },
-        {
-          id: 'obj-graphics',
-          kind: 'graphics',
-          glyph: document.getElementById('graphicsSelect').value,
-          x: 400,
-          y: 445,
-          baseFontSize: 40,
-          scale: 1,
-          flipH: false,
-          flipV: false,
-          locked: false,
-          visible: false,
-          bounds: null
         }
       ];
     }
@@ -931,7 +1162,6 @@
       const nameVal = getFullName();
       const dateVal = getFormattedDate();
       const epitaphVal = document.getElementById('epitaphInput').value;
-      const graphicsVal = document.getElementById('graphicsSelect').value;
 
       const eObj = objects.find(o => o.kind === 'endearment');
       if (eObj) {
@@ -956,12 +1186,6 @@
         epObj.text = epitaphVal;
         epObj.visible = epitaphVal.trim() !== '';
       }
-
-      const gObj = objects.find(o => o.kind === 'graphics');
-      if (gObj) {
-        gObj.glyph = graphicsVal;
-        gObj.visible = graphicsVal !== 'none';
-      }
     }
 
     function syncDisabledStates() {
@@ -969,7 +1193,6 @@
       const nObj = objects.find(o => o.kind === 'name');
       const dObj = objects.find(o => o.kind === 'date');
       const epObj = objects.find(o => o.kind === 'epitaph');
-      const gObj = objects.find(o => o.kind === 'graphics');
 
       const eDisabled = Boolean(eObj && eObj.locked);
       document.getElementById('endearmentSelect').disabled = eDisabled;
@@ -992,12 +1215,37 @@
       const epDisabled = Boolean(epObj && epObj.locked);
       document.getElementById('epitaphSelect').disabled = epDisabled;
       document.getElementById('epitaphInput').disabled = epDisabled;
+    }
 
-      document.getElementById('graphicsSelect').disabled = Boolean(gObj && gObj.locked);
+    function positionContextToolbar(obj) {
+      if (!obj || !obj.bounds) return;
+      const areaRect = canvasArea.getBoundingClientRect();
+      const cRect = getCanvasContentRect();
+      const scaleX = cRect.width / canvas.width;
+      const scaleY = cRect.height / canvas.height;
+
+      const objCenterScreenX = cRect.left + obj.x * scaleX;
+      const objTopScreenY = cRect.top + (obj.bounds.top - 8) * scaleY;
+
+      const relX = objCenterScreenX - areaRect.left;
+      const relY = objTopScreenY - areaRect.top;
+
+      contextToolbar.style.display = 'inline-flex';
+      contextToolbar.style.visibility = 'hidden';
+
+      const tbWidth = contextToolbar.offsetWidth || 260;
+      const tbHeight = contextToolbar.offsetHeight || 36;
+      const minLeft = tbWidth / 2 + 12;
+      const maxLeft = Math.max(minLeft, areaRect.width - tbWidth / 2 - 12);
+      const clampedX = Math.max(minLeft, Math.min(maxLeft, relX));
+      const clampedY = Math.max(8, Math.min(areaRect.height - tbHeight - 8, relY - tbHeight - 8));
+
+      contextToolbar.style.left = `${clampedX}px`;
+      contextToolbar.style.top = `${clampedY}px`;
+      contextToolbar.style.visibility = 'visible';
     }
 
     function updateContextToolbar() {
-      const toolbar = document.getElementById('contextToolbar');
       const textCtrls = document.getElementById('textToolbarControls');
       const graphicCtrls = document.getElementById('graphicToolbarControls');
       const lockBtn = document.getElementById('toolbarLockBtn');
@@ -1006,13 +1254,14 @@
       const activeId = selectedObjectId || hoveredObjectId;
       const obj = objects.find(o => o.id === activeId && o.visible);
       if (!obj) {
-        toolbar.classList.remove('visible');
+        contextToolbar.classList.remove('visible');
+        contextToolbar.style.display = 'none';
         textCtrls.style.display = 'none';
         graphicCtrls.style.display = 'none';
         return;
       }
 
-      toolbar.classList.add('visible');
+      contextToolbar.classList.add('visible');
       lockBtn.textContent = obj.locked ? 'Unlock' : 'Lock';
       lockBtn.classList.toggle('active', obj.locked);
       delBtn.disabled = obj.locked;
@@ -1032,6 +1281,8 @@
         fontSel.value = obj.font || DEFAULT_FONT;
         fontSel.disabled = obj.locked;
       }
+
+      positionContextToolbar(obj);
     }
 
     function onToolbarFontChange(val) {
@@ -1042,8 +1293,8 @@
       recordHistory();
       obj.font = val;
       renderStoneItemList();
-      updateContextToolbar();
       draw();
+      updateContextToolbar();
     }
 
     function flipSelectedGraphic(axis) {
@@ -1057,8 +1308,8 @@
       } else if (axis === 'v') {
         obj.flipV = !obj.flipV;
       }
-      updateContextToolbar();
       draw();
+      updateContextToolbar();
     }
 
     function toggleSelectedLock() {
@@ -1071,6 +1322,45 @@
       const targetId = selectedObjectId || hoveredObjectId;
       if (!targetId) return;
       deleteObject(targetId);
+    }
+
+    function openGraphicModal() {
+      document.getElementById('graphicModal').classList.add('open');
+    }
+
+    function closeGraphicModal() {
+      document.getElementById('graphicModal').classList.remove('open');
+    }
+
+    function handleModalBackdropClick(e) {
+      if (e.target.id === 'graphicModal') {
+        closeGraphicModal();
+      }
+    }
+
+    function addGraphicFromModal(glyph) {
+      recordHistory();
+      const offset = ((graphicCounter - 1) % 5) * 18;
+      const id = 'obj-graphic-' + (graphicCounter++);
+      objects.push({
+        id,
+        kind: 'graphics',
+        glyph,
+        x: 400 + offset - 20,
+        y: 445 - (offset * 0.4),
+        baseFontSize: 42,
+        scale: 1,
+        flipH: false,
+        flipV: false,
+        locked: false,
+        visible: true,
+        bounds: null
+      });
+      selectedObjectId = id;
+      closeGraphicModal();
+      renderStoneItemList();
+      draw();
+      updateContextToolbar();
     }
 
     function captureSnapshot() {
@@ -1089,8 +1379,8 @@
         passingDay: document.getElementById('passingDaySelect').value,
         passingYear: document.getElementById('passingYearSelect').value,
         dateFormat: document.getElementById('dateFormatSelect').value,
+        epitaphPreset: document.getElementById('epitaphSelect').value,
         epitaph: document.getElementById('epitaphInput').value,
-        graphics: document.getElementById('graphicsSelect').value,
         selectedObjectId,
         objects: objects.map(o => ({ ...o, bounds: null }))
       };
@@ -1114,16 +1404,17 @@
       document.getElementById('passingDaySelect').value = snap.passingDay;
       document.getElementById('passingYearSelect').value = snap.passingYear;
       document.getElementById('dateFormatSelect').value = snap.dateFormat;
+      document.getElementById('epitaphSelect').value = snap.epitaphPreset || 'Forever in our hearts';
       document.getElementById('epitaphInput').value = snap.epitaph;
-      document.getElementById('graphicsSelect').value = snap.graphics;
 
       objects = snap.objects.map(o => ({ ...o, bounds: null }));
       selectedObjectId = snap.selectedObjectId;
 
+      syncCustomFieldVisibility();
       syncDisabledStates();
       renderStoneItemList();
-      updateContextToolbar();
       draw();
+      updateContextToolbar();
     }
 
     function recordHistory() {
@@ -1156,30 +1447,12 @@
       document.getElementById('redoBtn').disabled = redoStack.length === 0;
     }
 
-    function onEpitaphSuggestionChange(val) {
-      if (!val) return;
-      const epObj = objects.find(o => o.kind === 'epitaph');
-      if (epObj && epObj.locked) return;
-      document.getElementById('epitaphInput').value = val;
-      onControlChange();
-    }
-
-    function onGraphicsDropdownChange(val) {
-      const gObj = objects.find(o => o.kind === 'graphics');
-      if (gObj && gObj.locked) return;
-      if (gObj && val !== 'none') {
-        gObj.visible = true;
-        selectedObjectId = gObj.id;
-      }
-      onControlChange();
-    }
-
     function onControlChange() {
       recordHistory();
       syncObjectsFromInputs();
       renderStoneItemList();
-      updateContextToolbar();
       draw();
+      updateContextToolbar();
     }
 
     document.querySelectorAll('.swatch').forEach(sw => {
@@ -1202,15 +1475,15 @@
       obj.locked = !obj.locked;
       syncDisabledStates();
       renderStoneItemList();
-      updateContextToolbar();
       draw();
+      updateContextToolbar();
     }
 
     function deleteObject(id) {
       const obj = objects.find(o => o.id === id);
       if (!obj || obj.locked) return;
       recordHistory();
-      if (obj.kind === 'extra') {
+      if (obj.kind === 'extra' || obj.kind === 'graphics') {
         objects = objects.filter(o => o.id !== id);
       } else {
         obj.visible = false;
@@ -1233,18 +1506,14 @@
         } else if (obj.kind === 'epitaph') {
           obj.text = '';
           document.getElementById('epitaphInput').value = '';
-          document.getElementById('epitaphSelect').value = '';
-        } else if (obj.kind === 'graphics') {
-          obj.glyph = 'none';
-          document.getElementById('graphicsSelect').value = 'none';
         }
       }
       if (selectedObjectId === id) selectedObjectId = null;
       if (hoveredObjectId === id) hoveredObjectId = null;
       syncDisabledStates();
       renderStoneItemList();
-      updateContextToolbar();
       draw();
+      updateContextToolbar();
     }
 
     function addNewText() {
@@ -1268,8 +1537,8 @@
       });
       selectedObjectId = id;
       renderStoneItemList();
-      updateContextToolbar();
       draw();
+      updateContextToolbar();
     }
 
     function lockIconSvg(locked) {
@@ -1301,8 +1570,8 @@
         row.onclick = () => {
           selectedObjectId = obj.id;
           renderStoneItemList();
-          updateContextToolbar();
           draw();
+          updateContextToolbar();
         };
 
         const textSpan = document.createElement('span');
@@ -1570,13 +1839,33 @@
       });
     }
 
-    function getCanvasPoint(e) {
+    function getCanvasContentRect() {
       const rect = canvas.getBoundingClientRect();
-      const scaleX = canvas.width / rect.width;
-      const scaleY = canvas.height / rect.height;
+      const canvasRatio = canvas.width / canvas.height;
+      const rectRatio = rect.width / rect.height;
+      let drawW = rect.width;
+      let drawH = rect.height;
+      let offsetX = 0;
+      let offsetY = 0;
+
+      if (rectRatio > canvasRatio) {
+        drawW = rect.height * canvasRatio;
+        offsetX = (rect.width - drawW) / 2;
+      } else {
+        drawH = rect.width / canvasRatio;
+        offsetY = (rect.height - drawH) / 2;
+      }
+
+      return { left: rect.left + offsetX, top: rect.top + offsetY, width: drawW, height: drawH, offsetX, offsetY };
+    }
+
+    function getCanvasPoint(e) {
+      const cRect = getCanvasContentRect();
+      const scaleX = canvas.width / cRect.width;
+      const scaleY = canvas.height / cRect.height;
       return {
-        x: (e.clientX - rect.left) * scaleX,
-        y: (e.clientY - rect.top) * scaleY
+        x: (e.clientX - cRect.left) * scaleX,
+        y: (e.clientY - cRect.top) * scaleY
       };
     }
 
@@ -1636,7 +1925,6 @@
       if (hit) {
         selectedObjectId = hit.id;
         renderStoneItemList();
-        updateContextToolbar();
         if (!hit.locked) {
           recordHistory();
           interactionMode = 'move';
@@ -1652,11 +1940,12 @@
           canvas.style.cursor = 'grabbing';
         }
         draw();
+        updateContextToolbar();
       } else {
         selectedObjectId = null;
         renderStoneItemList();
-        updateContextToolbar();
         draw();
+        updateContextToolbar();
       }
     });
 
@@ -1693,6 +1982,7 @@
         activeObj.x = Math.max(110, Math.min(690, startSnapshot.x + dx));
         activeObj.y = Math.max(100, Math.min(500, startSnapshot.y + dy));
         draw();
+        updateContextToolbar();
       } else if (interactionMode.startsWith('resize-')) {
         const dx = pt.x - startSnapshot.x;
         const dy = pt.y - startSnapshot.y;
@@ -1703,6 +1993,7 @@
         const nextScale = Math.max(0.45, Math.min(2.4, startSnapshot.scale + rawDelta / baseSpan));
         activeObj.scale = nextScale;
         draw();
+        updateContextToolbar();
       }
     });
 
@@ -1724,8 +2015,8 @@
 
       selectedObjectId = hit.id;
       renderStoneItemList();
-      updateContextToolbar();
       draw();
+      updateContextToolbar();
       openInlineEditor(hit);
     });
 
@@ -1735,9 +2026,9 @@
     }
 
     function openInlineEditor(obj) {
-      const rect = canvas.getBoundingClientRect();
-      const scaleX = rect.width / canvas.width;
-      const scaleY = rect.height / canvas.height;
+      const cRect = getCanvasContentRect();
+      const scaleX = cRect.width / canvas.width;
+      const scaleY = cRect.height / canvas.height;
       const objFont = obj.font || DEFAULT_FONT;
       const fontPx = Math.max(16, Math.round((obj.baseFontSize || 24) * (obj.scale || 1) * scaleY * 0.72));
       const boxW = Math.max(220, (obj.bounds ? obj.bounds.width + 50 : 240) * scaleX);
@@ -1752,8 +2043,8 @@
       inlineEditor.style.textAlign = obj.align || 'center';
       inlineEditor.style.width = `${boxW}px`;
       inlineEditor.style.height = `${boxH}px`;
-      inlineEditor.style.left = `${(obj.x * scaleX) - (boxW / 2)}px`;
-      inlineEditor.style.top = `${(obj.y * scaleY) - (boxH / 2)}px`;
+      inlineEditor.style.left = `${cRect.offsetX + (obj.x * scaleX) - (boxW / 2)}px`;
+      inlineEditor.style.top = `${cRect.offsetY + (obj.y * scaleY) - (boxH / 2)}px`;
       autoResizeInlineEditor();
       inlineEditor.focus();
       inlineEditor.select();
@@ -1788,8 +2079,8 @@
       }
 
       renderStoneItemList();
-      updateContextToolbar();
       draw();
+      updateContextToolbar();
     }
 
     inlineEditor.addEventListener('input', () => {
@@ -1821,8 +2112,8 @@
       link.click();
 
       selectedObjectId = prevSelected;
-      updateContextToolbar();
       draw();
+      updateContextToolbar();
     }
 
     function resetDesign() {
@@ -1847,28 +2138,37 @@
       document.getElementById('passingYearSelect').value = '2020';
       document.getElementById('dateFormatSelect').value = 'spelled_out';
 
-      document.getElementById('epitaphSelect').value = '';
+      document.getElementById('epitaphSelect').value = 'Forever in our hearts';
       document.getElementById('epitaphInput').value = 'Forever in our hearts';
-      document.getElementById('graphicsSelect').value = 'none';
       selectedObjectId = null;
       hoveredObjectId = null;
 
+      syncCustomFieldVisibility();
       initDefaultObjects();
       syncObjectsFromInputs();
       syncDisabledStates();
       renderStoneItemList();
-      updateContextToolbar();
       draw();
+      updateContextToolbar();
     }
 
+    window.addEventListener('resize', () => {
+      draw();
+      updateContextToolbar();
+    });
+
     populateDateDropdowns();
+    syncCustomFieldVisibility();
     initDefaultObjects();
     syncObjectsFromInputs();
     syncDisabledStates();
     renderStoneItemList();
-    updateContextToolbar();
-    document.fonts.ready.then(draw);
+    document.fonts.ready.then(() => {
+      draw();
+      updateContextToolbar();
+    });
     draw();
+    updateContextToolbar();
   </script>
 </body>
 </html>
