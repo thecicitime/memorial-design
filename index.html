@@ -35,53 +35,49 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Line scrollbar with always-visible dropdown-style chevron arrows */
-    * {
-      scrollbar-width: auto;
-      scrollbar-color: #C9C3B6 #FFFFFF;
-    }
+    /* Outline-only scrollbar: white fill, #C9C3B6 border line, #111111 chevron line arrows */
     *::-webkit-scrollbar {
       width: 16px;
       height: 16px;
-      background: #FFFFFF;
+      background-color: #FFFFFF;
     }
     *::-webkit-scrollbar-track {
-      background: #FFFFFF;
-      border-left: 1px solid #ECE8DF;
+      background-color: #FFFFFF;
+      border: 1px solid #C9C3B6;
     }
     *::-webkit-scrollbar-thumb {
-      background: #FFFFFF;
-      border-left: 1px solid #C9C3B6;
-      border-right: 1px solid #C9C3B6;
+      background-color: #FFFFFF;
+      border: 1px solid #C9C3B6;
     }
     *::-webkit-scrollbar-thumb:hover {
-      border-left-color: #556B2F;
-      border-right-color: #556B2F;
+      background-color: #FFFFFF;
+      border: 1px solid #111111;
     }
     *::-webkit-scrollbar-corner {
-      background: #FFFFFF;
+      background-color: #FFFFFF;
+      border: 1px solid #C9C3B6;
     }
     *::-webkit-scrollbar-button {
       display: block !important;
       width: 16px;
       height: 16px;
       background-color: #FFFFFF;
-      border: 1px solid #DCD7CD;
+      border: 1px solid #C9C3B6;
       background-repeat: no-repeat;
       background-position: center;
       background-size: 10px 10px;
     }
     *::-webkit-scrollbar-button:vertical:decrement {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M2.2 6.3L5 3.5L7.8 6.3' stroke='%23556B2F' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M2 6.5L5 3.5L8 6.5' stroke='%23111111' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     }
     *::-webkit-scrollbar-button:vertical:increment {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M2.2 3.7L5 6.5L7.8 3.7' stroke='%23556B2F' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M2 3.5L5 6.5L8 3.5' stroke='%23111111' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     }
     *::-webkit-scrollbar-button:horizontal:decrement {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M6.3 2.2L3.5 5L6.3 7.8' stroke='%23556B2F' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M6.5 2L3.5 5L6.5 8' stroke='%23111111' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     }
     *::-webkit-scrollbar-button:horizontal:increment {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M3.7 2.2L6.5 5L3.7 7.8' stroke='%23556B2F' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M3.5 2L6.5 5L3.5 8' stroke='%23111111' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     }
 
     header {
